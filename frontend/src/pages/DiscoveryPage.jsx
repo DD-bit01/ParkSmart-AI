@@ -9,7 +9,7 @@ import {
   X,
 } from 'lucide-react';
 import NagpurMap from '../components/NagpurMap';
-import MobilityLaneBanner from '../components/MobilityLaneBanner';
+import Road3DShowcase from '../components/Road3DShowcase';
 import ParkingCard from '../components/ParkingCard';
 import ReportModal from '../components/ReportModal';
 import { parkingApi } from '../services/api';
@@ -183,9 +183,9 @@ export default function DiscoveryPage() {
   const topRec = recommendations[0] || null;
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-5 sm:px-6">
-      {/* Animated Nagpur Mobility Lane (moving car, bike & spinning tyres) */}
-      <MobilityLaneBanner vehicleType={vehicleType} onSelectVehicle={setVehicleType} />
+    <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6">
+      {/* Interactive 3D WebGL Nagpur Road with Rolling Tyres, Car & Two-Wheeler */}
+      <Road3DShowcase vehicleType={vehicleType} onSelectVehicle={setVehicleType} />
 
       {/* Top Search & Filter Controls */}
       <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
