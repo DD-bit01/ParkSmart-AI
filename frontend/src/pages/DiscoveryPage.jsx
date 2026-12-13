@@ -9,6 +9,7 @@ import {
   X,
 } from 'lucide-react';
 import NagpurMap from '../components/NagpurMap';
+import MobilityLaneBanner from '../components/MobilityLaneBanner';
 import ParkingCard from '../components/ParkingCard';
 import ReportModal from '../components/ReportModal';
 import { parkingApi } from '../services/api';
@@ -183,6 +184,9 @@ export default function DiscoveryPage() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-5 sm:px-6">
+      {/* Animated Nagpur Mobility Lane (moving car, bike & spinning tyres) */}
+      <MobilityLaneBanner vehicleType={vehicleType} onSelectVehicle={setVehicleType} />
+
       {/* Top Search & Filter Controls */}
       <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
