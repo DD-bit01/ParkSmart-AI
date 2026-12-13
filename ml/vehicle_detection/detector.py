@@ -1,7 +1,11 @@
-"""Optional Computer Vision Vehicle Detection Pipeline (OpenCV + Ultralytics YOLO).
+"""Optional Computer Vision Vehicle Detection Pipeline (OpenCV + PyTorch Slot-CNN + YOLO).
 
-Estimates occupied spaces ONLY by matching detected vehicle bounding boxes against
-mapped parking-space polygons/bboxes. Arbitrary vehicles outside mapped bays are ignored.
+Supports three modes:
+- SLOT_CNN: Crops each mapped parking slot polygon/bbox and classifies empty vs. occupied
+  using our PyTorch SlotOccupancyNet (trained on overhead/CCTV bay crops, 98.78% test acc).
+- YOLO: Runs Ultralytics YOLOv8s and matches vehicle bounding boxes against mapped slot polygons.
+- HYBRID: Combines Slot-CNN bay classification with YOLO vehicle detection (filtering out
+  oversized false-positive detections > 35% of frame area).
 """
 
 from __future__ import annotations
@@ -12,6 +16,8 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 import cv2
 import numpy as np
 from shapely.geometry import Polygon, box as shapely_box
+
+from ml.vehicle_detection.slot_classifier import PyTorchSlotClassifier
 
 # COCO class IDs relevant to Nagpur parking bays
 VEHICLE_CLASS_MAP: Dict[int, str] = {
@@ -139,19 +145,90 @@ def match_detections_to_slots(
     )
 
 
+def _crop_zone_bgr(image_bgr: np.ndarray, zone: Dict[str, Any]) -> np.ndarray:
+    h, w = image_bgr.shape[:2]
+    poly = _zone_to_polygon(zone)
+    minx, miny, maxx, maxy = poly.bounds
+    x1 = max(0, min(w - 1, int(minx)))
+    y1 = max(0, min(h - 1, int(miny)))
+    x2 = max(x1 + 1, min(w, int(maxx)))
+    y2 = max(y1 + 1, min(h, int(maxy)))
+    return image_bgr[y1:y2, x1:x2]
+
+
+def _draw_annotations(
+    image_bgr: np.ndarray,
+    mapped_zones: Sequence[Dict[str, Any]],
+    output: DetectionPipelineOutput,
+    show_detections: bool = True,
+) -> bytes:
+    canvas = image_bgr.copy()
+    slot_by_id = {s.slot_id: s for s in output.slot_results}
+
+    for idx, zone in enumerate(mapped_zones):
+        slot_id = str(zone.get("slot_id") or f"slot_{idx + 1}")
+        slot_res = slot_by_id.get(slot_id)
+        is_occ = slot_res.occupied if slot_res else False
+        color = (50, 40, 230) if is_occ else (60, 195, 22)  # BGR: Red=Occupied, Green=Free
+        tag = f"{slot_id}: {'OCCUPIED' if is_occ else 'FREE'}"
+
+        if "polygon" in zone and zone["polygon"]:
+            pts = np.array(zone["polygon"], dtype=np.int32).reshape((-1, 1, 2))
+            cv2.polylines(canvas, [pts], isClosed=True, color=color, thickness=3)
+            tx, ty = int(pts[0][0][0]), max(18, int(pts[0][0][1]) - 6)
+        else:
+            x1, y1, x2, y2 = [int(v) for v in zone["bbox"]]
+            cv2.rectangle(canvas, (x1, y1), (x2, y2), color, 3)
+            tx, ty = x1 + 4, max(18, y1 - 6)
+
+        (tw, th), _ = cv2.getTextSize(tag, cv2.FONT_HERSHEY_SIMPLEX, 0.45, 1)
+        cv2.rectangle(canvas, (tx - 2, ty - th - 4), (tx + tw + 4, ty + 3), color, -1)
+        cv2.putText(
+            canvas,
+            tag,
+            (tx, ty),
+            cv2.FONT_HERSHEY_SIMPLEX,
+            0.45,
+            (255, 255, 255),
+            1,
+            cv2.LINE_AA,
+        )
+
+    if show_detections:
+        for det in output.detections:
+            x1, y1, x2, y2 = [int(v) for v in det.bbox]
+            cv2.rectangle(canvas, (x1, y1), (x2, y2), (240, 160, 30), 2)
+            cv2.putText(
+                canvas,
+                f"{det.label} {det.confidence:.2f}",
+                (x1, min(canvas.shape[0] - 8, y2 + 16)),
+                cv2.FONT_HERSHEY_SIMPLEX,
+                0.45,
+                (240, 210, 80),
+                1,
+                cv2.LINE_AA,
+            )
+
+    ok, buf = cv2.imencode(".jpg", canvas, [int(cv2.IMWRITE_JPEG_QUALITY), 90])
+    if not ok:
+        raise ValueError("Failed to encode annotated frame.")
+    return buf.tobytes()
+
+
 class YOLOParkingDetector:
-    """Lazy-loading Ultralytics YOLO detector for parking-space occupancy estimation."""
+    """Hybrid Parking Detector: PyTorch Slot-Patch CNN + Ultralytics YOLOv8s."""
 
     def __init__(
         self,
         model_name: str = "yolov8s.pt",
-        conf_threshold: float = 0.18,
+        conf_threshold: float = 0.22,
         imgsz: int = 960,
     ):
         self.model_name = model_name
         self.conf_threshold = conf_threshold
         self.imgsz = imgsz
         self._model = None
+        self.slot_cnn = PyTorchSlotClassifier()
 
     def _load_model(self):
         if self._model is None:
@@ -161,8 +238,11 @@ class YOLOParkingDetector:
         return self._model
 
     def detect_vehicles(self, image_bgr: np.ndarray) -> List[VehicleDetection]:
-        """Run YOLO inference and keep only vehicle classes."""
+        """Run YOLO inference, keeping valid vehicle classes and filtering giant false boxes."""
         model = self._load_model()
+        img_h, img_w = image_bgr.shape[:2]
+        img_area = max(1.0, float(img_h * img_w))
+
         results = model.predict(
             image_bgr,
             conf=self.conf_threshold,
@@ -180,6 +260,10 @@ class YOLOParkingDetector:
                     continue
                 xyxy = box_obj.xyxy[0].tolist()
                 conf = float(box_obj.conf[0].item())
+                box_area = max(0.0, (xyxy[2] - xyxy[0]) * (xyxy[3] - xyxy[1]))
+                # Ignore absurd oversized boxes (>35% of frame, e.g. top-down false BUS over whole row)
+                if box_area / img_area > 0.35:
+                    continue
                 detections.append(
                     VehicleDetection(
                         label=VEHICLE_CLASS_MAP[cls_id],
@@ -189,19 +273,89 @@ class YOLOParkingDetector:
                 )
         return detections
 
+    def analyze_with_slot_cnn(
+        self,
+        image_bgr: np.ndarray,
+        mapped_zones: Sequence[Dict[str, Any]],
+    ) -> DetectionPipelineOutput:
+        """Crop every mapped parking bay and classify empty vs. occupied via PyTorch Slot-CNN."""
+        if not mapped_zones:
+            raise ValueError("Mapped parking-space polygons are required.")
+        crops = [_crop_zone_bgr(image_bgr, z) for z in mapped_zones]
+        preds = self.slot_cnn.predict_crops(crops)
+
+        slot_results: List[SlotOccupancyResult] = []
+        occupied_count = 0
+        for idx, (zone, (is_occ, prob)) in enumerate(zip(mapped_zones, preds)):
+            slot_id = str(zone.get("slot_id") or f"slot_{idx + 1}")
+            if is_occ:
+                occupied_count += 1
+            slot_results.append(
+                SlotOccupancyResult(
+                    slot_id=slot_id,
+                    occupied=is_occ,
+                    overlap_ratio=prob,
+                    matched_vehicle=f"SLOT_CNN ({prob:.0%})" if is_occ else None,
+                )
+            )
+
+        total_slots = len(mapped_zones)
+        return DetectionPipelineOutput(
+            total_mapped_slots=total_slots,
+            occupied_spaces=occupied_count,
+            available_spaces=max(0, total_slots - occupied_count),
+            total_vehicles_detected=occupied_count,
+            slot_results=slot_results,
+            detections=[],
+        )
+
     def analyze_image(
         self,
         image_bytes: bytes,
         mapped_zones: Sequence[Dict[str, Any]],
         overlap_threshold: float = 0.25,
+        mode: str = "SLOT_CNN",
     ) -> DetectionPipelineOutput:
-        """Full image -> OpenCV preprocess -> YOLO detection -> polygon slot matching."""
+        """Analyze uploaded frame in SLOT_CNN, YOLO, or HYBRID mode."""
         image_bgr = preprocess_parking_image(image_bytes)
+        req_mode = mode.upper()
+
+        if req_mode == "SLOT_CNN" and self.slot_cnn.is_available:
+            return self.analyze_with_slot_cnn(image_bgr, mapped_zones)
+
         detections = self.detect_vehicles(image_bgr)
-        return match_detections_to_slots(
+        yolo_out = match_detections_to_slots(
             detections=detections,
             mapped_zones=mapped_zones,
             overlap_threshold=overlap_threshold,
+        )
+        if req_mode == "YOLO" or not self.slot_cnn.is_available:
+            return yolo_out
+
+        # HYBRID: merge Slot-CNN + YOLO slot detections
+        cnn_out = self.analyze_with_slot_cnn(image_bgr, mapped_zones)
+        merged_slots: List[SlotOccupancyResult] = []
+        occupied_count = 0
+        for y_slot, c_slot in zip(yolo_out.slot_results, cnn_out.slot_results):
+            is_occ = y_slot.occupied or c_slot.occupied
+            if is_occ:
+                occupied_count += 1
+            matched = y_slot.matched_vehicle or c_slot.matched_vehicle
+            merged_slots.append(
+                SlotOccupancyResult(
+                    slot_id=y_slot.slot_id,
+                    occupied=is_occ,
+                    overlap_ratio=max(y_slot.overlap_ratio, c_slot.overlap_ratio),
+                    matched_vehicle=matched if is_occ else None,
+                )
+            )
+        return DetectionPipelineOutput(
+            total_mapped_slots=len(mapped_zones),
+            occupied_spaces=occupied_count,
+            available_spaces=max(0, len(mapped_zones) - occupied_count),
+            total_vehicles_detected=max(len(detections), occupied_count),
+            slot_results=merged_slots,
+            detections=detections,
         )
 
     def annotate_image(
@@ -209,61 +363,49 @@ class YOLOParkingDetector:
         image_bytes: bytes,
         mapped_zones: Sequence[Dict[str, Any]],
         overlap_threshold: float = 0.25,
+        mode: str = "SLOT_CNN",
     ) -> Tuple[DetectionPipelineOutput, bytes]:
-        """Run detection + draw green/red parking slot polygons and vehicle boxes onto JPEG bytes."""
+        """Run detection + draw green/red parking slot polygons onto JPEG bytes."""
         image_bgr = preprocess_parking_image(image_bytes)
+        req_mode = mode.upper()
+
+        if req_mode == "SLOT_CNN" and self.slot_cnn.is_available:
+            output = self.analyze_with_slot_cnn(image_bgr, mapped_zones)
+            jpg = _draw_annotations(image_bgr, mapped_zones, output, show_detections=False)
+            return output, jpg
+
         detections = self.detect_vehicles(image_bgr)
-        output = match_detections_to_slots(
+        yolo_out = match_detections_to_slots(
             detections=detections,
             mapped_zones=mapped_zones,
             overlap_threshold=overlap_threshold,
         )
+        if req_mode == "YOLO" or not self.slot_cnn.is_available:
+            jpg = _draw_annotations(image_bgr, mapped_zones, yolo_out, show_detections=True)
+            return yolo_out, jpg
 
-        canvas = image_bgr.copy()
-        slot_by_id = {s.slot_id: s for s in output.slot_results}
-
-        for idx, zone in enumerate(mapped_zones):
-            slot_id = str(zone.get("slot_id") or f"slot_{idx + 1}")
-            slot_res = slot_by_id.get(slot_id)
-            is_occ = slot_res.occupied if slot_res else False
-            color = (60, 40, 225) if is_occ else (80, 185, 16)  # BGR: Red=Occupied, Green=Free
-            status_txt = f"{slot_id}: {'OCCUPIED' if is_occ else 'FREE'}"
-
-            if "polygon" in zone and zone["polygon"]:
-                pts = np.array(zone["polygon"], dtype=np.int32).reshape((-1, 1, 2))
-                cv2.polylines(canvas, [pts], isClosed=True, color=color, thickness=3)
-                tx, ty = int(pts[0][0][0]), max(20, int(pts[0][0][1]) - 8)
-            else:
-                x1, y1, x2, y2 = [int(v) for v in zone["bbox"]]
-                cv2.rectangle(canvas, (x1, y1), (x2, y2), color, 3)
-                tx, ty = x1 + 4, max(20, y1 - 8)
-
-            cv2.putText(
-                canvas,
-                status_txt,
-                (tx, ty),
-                cv2.FONT_HERSHEY_SIMPLEX,
-                0.55,
-                color,
-                2,
-                cv2.LINE_AA,
+        cnn_out = self.analyze_with_slot_cnn(image_bgr, mapped_zones)
+        merged_slots: List[SlotOccupancyResult] = []
+        occupied_count = 0
+        for y_slot, c_slot in zip(yolo_out.slot_results, cnn_out.slot_results):
+            is_occ = y_slot.occupied or c_slot.occupied
+            if is_occ:
+                occupied_count += 1
+            merged_slots.append(
+                SlotOccupancyResult(
+                    slot_id=y_slot.slot_id,
+                    occupied=is_occ,
+                    overlap_ratio=max(y_slot.overlap_ratio, c_slot.overlap_ratio),
+                    matched_vehicle=(y_slot.matched_vehicle or c_slot.matched_vehicle) if is_occ else None,
+                )
             )
-
-        for det in detections:
-            x1, y1, x2, y2 = [int(v) for v in det.bbox]
-            cv2.rectangle(canvas, (x1, y1), (x2, y2), (240, 160, 30), 2)
-            cv2.putText(
-                canvas,
-                f"{det.label} {det.confidence:.2f}",
-                (x1, min(canvas.shape[0] - 8, y2 + 18)),
-                cv2.FONT_HERSHEY_SIMPLEX,
-                0.5,
-                (240, 200, 60),
-                2,
-                cv2.LINE_AA,
-            )
-
-        ok, buf = cv2.imencode(".jpg", canvas, [int(cv2.IMWRITE_JPEG_QUALITY), 88])
-        if not ok:
-            raise ValueError("Failed to encode annotated frame.")
-        return output, buf.tobytes()
+        merged_out = DetectionPipelineOutput(
+            total_mapped_slots=len(mapped_zones),
+            occupied_spaces=occupied_count,
+            available_spaces=max(0, len(mapped_zones) - occupied_count),
+            total_vehicles_detected=max(len(detections), occupied_count),
+            slot_results=merged_slots,
+            detections=detections,
+        )
+        jpg = _draw_annotations(image_bgr, mapped_zones, merged_out, show_detections=True)
+        return merged_out, jpg

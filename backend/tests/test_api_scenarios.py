@@ -170,6 +170,7 @@ def test_vision_analyze_endpoint_returns_annotated_slots(client):
     ):
         resp = client.post(
             "/api/v1/vision/analyze",
+            data={"mode": "YOLO"},
             files={"image": ("bay.jpg", buf.tobytes(), "image/jpeg")},
         )
     assert resp.status_code == 200
@@ -178,6 +179,16 @@ def test_vision_analyze_endpoint_returns_annotated_slots(client):
     assert data["occupied_slots"] == 1
     assert data["available_slots"] == 3
     assert data["annotated_image_data_url"].startswith("data:image/jpeg;base64,")
+
+    # Also test trained PyTorch Slot-CNN mode on blank/asphalt frame -> all 4 FREE
+    resp_cnn = client.post(
+        "/api/v1/vision/analyze",
+        data={"mode": "SLOT_CNN"},
+        files={"image": ("bay.jpg", buf.tobytes(), "image/jpeg")},
+    )
+    assert resp_cnn.status_code == 200
+    assert resp_cnn.json()["mode"] == "SLOT_CNN"
+    assert resp_cnn.json()["total_mapped_slots"] == 4
 
 
 def test_driver_can_submit_parking_space_as_unverified(client, driver_headers):

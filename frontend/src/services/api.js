@@ -54,11 +54,12 @@ export const adminApi = {
 };
 
 export const visionApi = {
-  analyzeFrame: (file, parkingId = null, zonesJson = null) => {
+  analyzeFrame: (file, parkingId = null, zonesJson = null, mode = 'SLOT_CNN') => {
     const form = new FormData();
     form.append('image', file);
     if (parkingId) form.append('parking_id', parkingId);
     if (zonesJson) form.append('zones_json', JSON.stringify(zonesJson));
+    form.append('mode', mode);
     return api
       .post('/vision/analyze', form, {
         headers: { 'Content-Type': 'multipart/form-data' },

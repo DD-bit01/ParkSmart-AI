@@ -50,9 +50,10 @@ async def analyze_camera_frame(
     image: UploadFile = File(...),
     parking_id: Optional[UUID] = Form(None),
     zones_json: Optional[str] = Form(None),
+    mode: str = Form("SLOT_CNN"),
     db: Session = Depends(get_db),
 ):
-    """Run Ultralytics YOLO + OpenCV on a camera/image frame and return annotated occupancy."""
+    """Run PyTorch Slot-CNN / YOLOv8s + OpenCV on a frame and return annotated occupancy."""
     raw_bytes = await image.read()
     if not raw_bytes:
         raise HTTPException(status_code=400, detail="Empty image upload.")
@@ -75,12 +76,14 @@ async def analyze_camera_frame(
         result, annotated_jpg = _detector.annotate_image(
             image_bytes=raw_bytes,
             mapped_zones=mapped_zones,
+            mode=mode,
         )
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc))
 
     b64_img = base64.b64encode(annotated_jpg).decode("ascii")
     return {
+        "mode": mode.upper(),
         "total_mapped_slots": result.total_mapped_slots,
         "occupied_slots": result.occupied_spaces,
         "available_slots": result.available_spaces,

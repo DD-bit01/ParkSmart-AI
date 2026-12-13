@@ -25,7 +25,10 @@ frontend/.vite/
 
 # ML weights & temp outputs
 *.pt
+!ml/vehicle_detection/slot_classifier.pt
 *.onnx
+*.zip
+ml/experiments/slot_dataset/
 ml/experiments/*.png
 ml/experiments/*.jpg
 
