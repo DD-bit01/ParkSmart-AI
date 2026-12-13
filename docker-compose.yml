@@ -1,0 +1,56 @@
+version: "3.9"
+
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    container_name: parksmart_postgis
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-parksmart}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-parksmart_dev}
+      POSTGRES_DB: ${POSTGRES_DB:-parksmart}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgis_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-parksmart} -d ${POSTGRES_DB:-parksmart}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: parksmart_backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-parksmart}:${POSTGRES_PASSWORD:-parksmart_dev}@db:5432/${POSTGRES_DB:-parksmart}
+      SECRET_KEY: ${SECRET_KEY:-dev-docker-secret-change-in-prod}
+      CORS_ORIGINS: http://localhost:5173,http://localhost:3000
+      OSRM_BASE_URL: https://router.project-osrm.org
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ./ml:/app/ml
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: parksmart_frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    environment:
+      VITE_API_BASE_URL: http://localhost:8000/api/v1
+    ports:
+      - "5173:5173"
+
+volumes:
+  postgis_data:

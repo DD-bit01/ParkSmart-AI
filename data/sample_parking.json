@@ -1,0 +1,200 @@
+{
+  "metadata": {
+    "notice": "DEMO / SIMULATED DATA FOR NAGPUR HACKATHON DEMONSTRATION ONLY. Not live municipal telemetry or field-surveyed legal permissions.",
+    "city": "Nagpur, Maharashtra, India",
+    "focus_areas": ["Sitabuldi", "Dharampeth", "Sadar"],
+    "attribution": "Map base & road network © OpenStreetMap contributors (ODbL)"
+  },
+  "locations": [
+    {
+      "name": "[DEMO] Sitabuldi Tekdi Side-Lane Bay",
+      "address": "Adjacent to Tekdi Road Side Lane, Sitabuldi, Nagpur, Maharashtra",
+      "street_name": "Tekdi Road Side Lane",
+      "area_name": "Sitabuldi",
+      "is_side_lane": true,
+      "latitude": 21.1444,
+      "longitude": 79.0825,
+      "capacity": 24,
+      "vehicle_types": ["CAR", "TWO_WHEELER"],
+      "legal_status": "PERMITTED",
+      "source": "ADMIN",
+      "verification_method": "DEMO: Simulated municipal sign & road marking check",
+      "is_demo": true,
+      "initial_status": {
+        "available_spaces": 14,
+        "occupied_spaces": 10,
+        "confidence": 92.0,
+        "source_summary": "ADMIN",
+        "age_minutes": 8,
+        "is_simulated": true
+      },
+      "polygon_zones": [
+        {"slot_id": "S1", "bbox": [40, 120, 180, 260]},
+        {"slot_id": "S2", "bbox": [200, 120, 340, 260]},
+        {"slot_id": "S3", "bbox": [360, 120, 500, 260]},
+        {"slot_id": "S4", "bbox": [520, 120, 660, 260]}
+      ]
+    },
+    {
+      "name": "[DEMO] Variety Square Inner Lane Two-Wheeler Zone",
+      "address": "Off Variety Square By-lane, Sitabuldi, Nagpur, Maharashtra",
+      "street_name": "Variety Square Inner Lane",
+      "area_name": "Sitabuldi",
+      "is_side_lane": true,
+      "latitude": 21.1426,
+      "longitude": 79.0804,
+      "capacity": 40,
+      "vehicle_types": ["TWO_WHEELER"],
+      "legal_status": "PERMITTED",
+      "source": "ADMIN",
+      "verification_method": "DEMO: Simulated two-wheeler bay markings",
+      "is_demo": true,
+      "initial_status": {
+        "available_spaces": 22,
+        "occupied_spaces": 18,
+        "confidence": 85.0,
+        "source_summary": "USER",
+        "age_minutes": 15,
+        "is_simulated": true
+      }
+    },
+    {
+      "name": "[DEMO] Dharampeth WHC Side-Lane Pocket",
+      "address": "Lane parallel to West High Court Road, Dharampeth, Nagpur, Maharashtra",
+      "street_name": "WHC Parallel Side Lane",
+      "area_name": "Dharampeth",
+      "is_side_lane": true,
+      "latitude": 21.1419,
+      "longitude": 79.0631,
+      "capacity": 18,
+      "vehicle_types": ["CAR", "TWO_WHEELER"],
+      "legal_status": "PERMITTED",
+      "source": "ADMIN",
+      "verification_method": "DEMO: Simulated local authorization record",
+      "is_demo": true,
+      "initial_status": {
+        "available_spaces": 11,
+        "occupied_spaces": 7,
+        "confidence": 88.0,
+        "source_summary": "HYBRID",
+        "age_minutes": 12,
+        "is_simulated": true
+      }
+    },
+    {
+      "name": "[DEMO] Sadar Residency By-Lane Parking",
+      "address": "Residency Road Side Lane, Sadar, Nagpur, Maharashtra",
+      "street_name": "Residency By-Lane",
+      "area_name": "Sadar",
+      "is_side_lane": true,
+      "latitude": 21.1604,
+      "longitude": 79.0792,
+      "capacity": 20,
+      "vehicle_types": ["CAR", "TWO_WHEELER"],
+      "legal_status": "PERMITTED",
+      "source": "ADMIN",
+      "verification_method": "DEMO: Simulated authorized off-arterial bay",
+      "is_demo": true,
+      "initial_status": {
+        "available_spaces": 9,
+        "occupied_spaces": 11,
+        "confidence": 79.0,
+        "source_summary": "USER",
+        "age_minutes": 25,
+        "is_simulated": true
+      }
+    },
+    {
+      "name": "[DEMO] Sadar Market Inner Lane (Currently Full)",
+      "address": "Mount Road Extension Lane, Sadar, Nagpur, Maharashtra",
+      "street_name": "Mount Road Extension Lane",
+      "area_name": "Sadar",
+      "is_side_lane": true,
+      "latitude": 21.1618,
+      "longitude": 79.0816,
+      "capacity": 15,
+      "vehicle_types": ["CAR", "TWO_WHEELER"],
+      "legal_status": "PERMITTED",
+      "source": "ADMIN",
+      "verification_method": "DEMO: Simulated bay",
+      "is_demo": true,
+      "initial_status": {
+        "available_spaces": 0,
+        "occupied_spaces": 15,
+        "confidence": 90.0,
+        "source_summary": "ADMIN",
+        "age_minutes": 10,
+        "is_simulated": true
+      }
+    },
+    {
+      "name": "[DEMO] Dharampeth Old Market Lane (Stale Report)",
+      "address": "Shankar Nagar Cross Lane, Dharampeth, Nagpur, Maharashtra",
+      "street_name": "Shankar Nagar Cross Lane",
+      "area_name": "Dharampeth",
+      "is_side_lane": true,
+      "latitude": 21.1395,
+      "longitude": 79.0665,
+      "capacity": 16,
+      "vehicle_types": ["CAR", "TWO_WHEELER"],
+      "legal_status": "PERMITTED",
+      "source": "ADMIN",
+      "verification_method": "DEMO: Simulated stale-status test record",
+      "is_demo": true,
+      "initial_status": {
+        "available_spaces": 8,
+        "occupied_spaces": 8,
+        "confidence": 18.0,
+        "source_summary": "USER",
+        "age_minutes": 240,
+        "is_simulated": true
+      }
+    },
+    {
+      "name": "[DEMO] Laxmi Bhavan Adjacent Lane (Unverified)",
+      "address": "Near Laxmi Bhavan Square Lane, Dharampeth, Nagpur, Maharashtra",
+      "street_name": "Laxmi Bhavan Side Street",
+      "area_name": "Dharampeth",
+      "is_side_lane": true,
+      "latitude": 21.1436,
+      "longitude": 79.0604,
+      "capacity": 12,
+      "vehicle_types": ["CAR", "TWO_WHEELER"],
+      "legal_status": "UNVERIFIED",
+      "source": "MANUAL",
+      "verification_method": "Pending municipal sign verification",
+      "is_demo": true,
+      "initial_status": {
+        "available_spaces": 5,
+        "occupied_spaces": 7,
+        "confidence": 55.0,
+        "source_summary": "USER",
+        "age_minutes": 40,
+        "is_simulated": true
+      }
+    },
+    {
+      "name": "[DEMO] Sitabuldi Main Road No-Parking Stretch",
+      "address": "Central Avenue / Main Road, Sitabuldi, Nagpur, Maharashtra",
+      "street_name": "Sitabuldi Main Road",
+      "area_name": "Sitabuldi",
+      "is_side_lane": false,
+      "latitude": 21.1449,
+      "longitude": 79.0846,
+      "capacity": 0,
+      "vehicle_types": [],
+      "legal_status": "PROHIBITED",
+      "source": "ADMIN",
+      "verification_method": "DEMO: No-parking arterial corridor",
+      "is_demo": true,
+      "initial_status": {
+        "available_spaces": 0,
+        "occupied_spaces": 0,
+        "confidence": 100.0,
+        "source_summary": "ADMIN",
+        "age_minutes": 5,
+        "is_simulated": true
+      }
+    }
+  ]
+}
