@@ -1,0 +1,1999 @@
+{
+  "type": "FeatureCollection",
+  "metadata": {
+    "attribution": "\u00a9 OpenStreetMap contributors (ODbL)",
+    "fetched_at": "2026-12-13T10:22:43.973147+00:00",
+    "count": 60
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.0912979,
+          21.160908
+        ]
+      },
+      "properties": {
+        "osm_id": "node/3143169178",
+        "name": "Wahan Thikana",
+        "address": "Nagpur Road Network, Nagpur, Nagpur, Maharashtra",
+        "street_name": "Nagpur Road Network",
+        "area_name": "Nagpur",
+        "is_side_lane": false,
+        "latitude": 21.160908,
+        "longitude": 79.0912979,
+        "capacity": 0,
+        "vehicle_types": [
+          "CAR",
+          "TWO_WHEELER"
+        ],
+        "legal_status": "UNVERIFIED",
+        "source": "OSM",
+        "verification_method": "OpenStreetMap Overpass import (unverified field status)",
+        "is_demo": false,
+        "osm_tags": {
+          "amenity": "parking",
+          "name": "Wahan Thikana"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.0677933,
+          21.1291305
+        ]
+      },
+      "properties": {
+        "osm_id": "node/3201880900",
+        "name": "OSM Parking (node/3201880900)",
+        "address": "Nagpur Road Network, Nagpur, Nagpur, Maharashtra",
+        "street_name": "Nagpur Road Network",
+        "area_name": "Nagpur",
+        "is_side_lane": false,
+        "latitude": 21.1291305,
+        "longitude": 79.0677933,
+        "capacity": 0,
+        "vehicle_types": [
+          "CAR",
+          "TWO_WHEELER"
+        ],
+        "legal_status": "UNVERIFIED",
+        "source": "OSM",
+        "verification_method": "OpenStreetMap Overpass import (unverified field status)",
+        "is_demo": false,
+        "osm_tags": {
+          "amenity": "parking"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.0800518,
+          21.1429155
+        ]
+      },
+      "properties": {
+        "osm_id": "node/3937817699",
+        "name": "OSM Parking Space (node/3937817699)",
+        "address": "Nagpur Road Network, Sitabuldi, Nagpur, Maharashtra",
+        "street_name": "Nagpur Road Network",
+        "area_name": "Sitabuldi",
+        "is_side_lane": false,
+        "latitude": 21.1429155,
+        "longitude": 79.0800518,
+        "capacity": 1,
+        "vehicle_types": [
+          "CAR",
+          "TWO_WHEELER"
+        ],
+        "legal_status": "UNVERIFIED",
+        "source": "OSM",
+        "verification_method": "OpenStreetMap Overpass import (unverified field status)",
+        "is_demo": false,
+        "osm_tags": {
+          "amenity": "parking_space",
+          "capacity": "1"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.0695771,
+          21.1077755
+        ]
+      },
+      "properties": {
+        "osm_id": "node/5873566546",
+        "name": "OSM Parking (node/5873566546)",
+        "address": "Nagpur Road Network, Nagpur, Nagpur, Maharashtra",
+        "street_name": "Nagpur Road Network",
+        "area_name": "Nagpur",
+        "is_side_lane": false,
+        "latitude": 21.1077755,
+        "longitude": 79.0695771,
+        "capacity": 0,
+        "vehicle_types": [
+          "CAR",
+          "TWO_WHEELER"
+        ],
+        "legal_status": "UNVERIFIED",
+        "source": "OSM",
+        "verification_method": "OpenStreetMap Overpass import (unverified field status)",
+        "is_demo": false,
+        "osm_tags": {
+          "amenity": "parking"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.0616622,
+          21.1767595
+        ]
+      },
+      "properties": {
+        "osm_id": "node/10238293576",
+        "name": "OSM Parking (node/10238293576)",
+        "address": "Nagpur Road Network, Nagpur, Nagpur, Maharashtra",
+        "street_name": "Nagpur Road Network",
+        "area_name": "Nagpur",
+        "is_side_lane": false,
+        "latitude": 21.1767595,
+        "longitude": 79.0616622,
+        "capacity": 0,
+        "vehicle_types": [
+          "CAR",
+          "TWO_WHEELER"
+        ],
+        "legal_status": "UNVERIFIED",
+        "source": "OSM",
+        "verification_method": "OpenStreetMap Overpass import (unverified field status)",
+        "is_demo": false,
+        "osm_tags": {
+          "access": "permit",
+          "amenity": "parking",
+          "operator": "RCOEM office parking",
+          "parking": "underground"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.1087165,
+          21.1120506
+        ]
+      },
+      "properties": {
+        "osm_id": "node/10899529933",
+        "name": "OSM Motorcycle Parking (node/10899529933)",
+        "address": "Nagpur Road Network, Nagpur, Nagpur, Maharashtra",
+        "street_name": "Nagpur Road Network",
+        "area_name": "Nagpur",
+        "is_side_lane": false,
+        "latitude": 21.1120506,
+        "longitude": 79.1087165,
+        "capacity": 0,
+        "vehicle_types": [
+          "TWO_WHEELER"
+        ],
+        "legal_status": "UNVERIFIED",
+        "source": "OSM",
+        "verification_method": "OpenStreetMap Overpass import (unverified field status)",
+        "is_demo": false,
+        "osm_tags": {
+          "access": "yes",
+          "amenity": "motorcycle_parking",
+          "covered": "no"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.114564,
+          21.1821528
+        ]
+      },
+      "properties": {
+        "osm_id": "node/11807212773",
+        "name": "OSM Parking Space (node/11807212773)",
+        "address": "Nagpur Road Network, Nagpur, Nagpur, Maharashtra",
+        "street_name": "Nagpur Road Network",
+        "area_name": "Nagpur",
+        "is_side_lane": false,
+        "latitude": 21.1821528,
+        "longitude": 79.114564,
+        "capacity": 50,
+        "vehicle_types": [
+          "CAR",
+          "TWO_WHEELER"
+        ],
+        "legal_status": "UNVERIFIED",
+        "source": "OSM",
+        "verification_method": "OpenStreetMap Overpass import (unverified field status)",
+        "is_demo": false,
+        "osm_tags": {
+          "access": "customers",
+          "amenity": "parking_space",
+          "capacity": "50",
+          "covered": "yes",
+          "lit": "yes",
+          "surface": "concrete"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.1159677,
+          21.1446347
+        ]
+      },
+      "properties": {
+        "osm_id": "node/11911714409",
+        "name": "OSM Parking (node/11911714409)",
+        "address": "Nagpur Road Network, Nagpur, Nagpur, Maharashtra",
+        "street_name": "Nagpur Road Network",
+        "area_name": "Nagpur",
+        "is_side_lane": false,
+        "latitude": 21.1446347,
+        "longitude": 79.1159677,
+        "capacity": 0,
+        "vehicle_types": [
+          "CAR",
+          "TWO_WHEELER"
+        ],
+        "legal_status": "UNVERIFIED",
+        "source": "OSM",
+        "verification_method": "OpenStreetMap Overpass import (unverified field status)",
+        "is_demo": false,
+        "osm_tags": {
+          "amenity": "parking",
+          "surface": "asphalt"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.125436,
+          21.184015
+        ]
+      },
+      "properties": {
+        "osm_id": "node/12596390243",
+        "name": "OSM Parking (node/12596390243)",
+        "address": "Nagpur Road Network, Nagpur, Nagpur, Maharashtra",
+        "street_name": "Nagpur Road Network",
+        "area_name": "Nagpur",
+        "is_side_lane": false,
+        "latitude": 21.184015,
+        "longitude": 79.125436,
+        "capacity": 0,
+        "vehicle_types": [
+          "CAR",
+          "TWO_WHEELER"
+        ],
+        "legal_status": "UNVERIFIED",
+        "source": "OSM",
+        "verification_method": "OpenStreetMap Overpass import (unverified field status)",
+        "is_demo": false,
+        "osm_tags": {
+          "amenity": "parking"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.1226509,
+          21.180477
+        ]
+      },
+      "properties": {
+        "osm_id": "node/12596432376",
+        "name": "OSM Parking (node/12596432376)",
+        "address": "Nagpur Road Network, Nagpur, Nagpur, Maharashtra",
+        "street_name": "Nagpur Road Network",
+        "area_name": "Nagpur",
+        "is_side_lane": false,
+        "latitude": 21.180477,
+        "longitude": 79.1226509,
+        "capacity": 0,
+        "vehicle_types": [
+          "CAR",
+          "TWO_WHEELER"
+        ],
+        "legal_status": "UNVERIFIED",
+        "source": "OSM",
+        "verification_method": "OpenStreetMap Overpass import (unverified field status)",
+        "is_demo": false,
+        "osm_tags": {
+          "amenity": "parking"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.0465285,
+          21.1332726
+        ]
+      },
+      "properties": {
+        "osm_id": "way/27112505",
+        "name": "OSM Parking (way/27112505)",
+        "address": "Nagpur Road Network, Nagpur, Nagpur, Maharashtra",
+        "street_name": "Nagpur Road Network",
+        "area_name": "Nagpur",
+        "is_side_lane": false,
+        "latitude": 21.1332726,
+        "longitude": 79.0465285,
+        "capacity": 0,
+        "vehicle_types": [
+          "CAR",
+          "TWO_WHEELER"
+        ],
+        "legal_status": "UNVERIFIED",
+        "source": "OSM",
+        "verification_method": "OpenStreetMap Overpass import (unverified field status)",
+        "is_demo": false,
+        "osm_tags": {
+          "amenity": "parking",
+          "toilets:wheelchair": "no",
+          "wheelchair": "limited"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.1143673,
+          21.1206736
+        ]
+      },
+      "properties": {
+        "osm_id": "way/189373919",
+        "name": "OSM Parking (way/189373919)",
+        "address": "Nagpur Road Network, Nagpur, Nagpur, Maharashtra",
+        "street_name": "Nagpur Road Network",
+        "area_name": "Nagpur",
+        "is_side_lane": false,
+        "latitude": 21.1206736,
+        "longitude": 79.1143673,
+        "capacity": 0,
+        "vehicle_types": [
+          "CAR",
+          "TWO_WHEELER"
+        ],
+        "legal_status": "UNVERIFIED",
+        "source": "OSM",
+        "verification_method": "OpenStreetMap Overpass import (unverified field status)",
+        "is_demo": false,
+        "osm_tags": {
+          "access": "yes",
+          "amenity": "parking",
+          "park_ride": "yes"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.056257,
+          21.0899113
+        ]
+      },
+      "properties": {
+        "osm_id": "way/264887307",
+        "name": "OSM Parking (way/264887307)",
+        "address": "Nagpur Road Network, Nagpur, Nagpur, Maharashtra",
+        "street_name": "Nagpur Road Network",
+        "area_name": "Nagpur",
+        "is_side_lane": false,
+        "latitude": 21.0899113,
+        "longitude": 79.056257,
+        "capacity": 0,
+        "vehicle_types": [
+          "CAR",
+          "TWO_WHEELER"
+        ],
+        "legal_status": "UNVERIFIED",
+        "source": "OSM",
+        "verification_method": "OpenStreetMap Overpass import (unverified field status)",
+        "is_demo": false,
+        "osm_tags": {
+          "amenity": "parking",
+          "parking": "surface"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.0611874,
+          21.1640025
+        ]
+      },
+      "properties": {
+        "osm_id": "way/327124901",
+        "name": "OSM Parking (way/327124901)",
+        "address": "Nagpur Road Network, Nagpur, Nagpur, Maharashtra",
+        "street_name": "Nagpur Road Network",
+        "area_name": "Nagpur",
+        "is_side_lane": false,
+        "latitude": 21.1640025,
+        "longitude": 79.0611874,
+        "capacity": 0,
+        "vehicle_types": [
+          "CAR",
+          "TWO_WHEELER"
+        ],
+        "legal_status": "UNVERIFIED",
+        "source": "OSM",
+        "verification_method": "OpenStreetMap Overpass import (unverified field status)",
+        "is_demo": false,
+        "osm_tags": {
+          "amenity": "parking"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.0680134,
+          21.1276982
+        ]
+      },
+      "properties": {
+        "osm_id": "way/387317194",
+        "name": "OSM Parking Space (way/387317194)",
+        "address": "Nagpur Road Network, Nagpur, Nagpur, Maharashtra",
+        "street_name": "Nagpur Road Network",
+        "area_name": "Nagpur",
+        "is_side_lane": false,
+        "latitude": 21.1276982,
+        "longitude": 79.0680134,
+        "capacity": 0,
+        "vehicle_types": [
+          "CAR",
+          "TWO_WHEELER"
+        ],
+        "legal_status": "UNVERIFIED",
+        "source": "OSM",
+        "verification_method": "OpenStreetMap Overpass import (unverified field status)",
+        "is_demo": false,
+        "osm_tags": {
+          "amenity": "parking_space"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.0904307,
+          21.1245981
+        ]
+      },
+      "properties": {
+        "osm_id": "way/387468043",
+        "name": "OSM Parking (way/387468043)",
+        "address": "Nagpur Road Network, Nagpur, Nagpur, Maharashtra",
+        "street_name": "Nagpur Road Network",
+        "area_name": "Nagpur",
+        "is_side_lane": false,
+        "latitude": 21.1245981,
+        "longitude": 79.0904307,
+        "capacity": 0,
+        "vehicle_types": [
+          "CAR",
+          "TWO_WHEELER"
+        ],
+        "legal_status": "UNVERIFIED",
+        "source": "OSM",
+        "verification_method": "OpenStreetMap Overpass import (unverified field status)",
+        "is_demo": false,
+        "osm_tags": {
+          "amenity": "parking"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.0898604,
+          21.1498996
+        ]
+      },
+      "properties": {
+        "osm_id": "way/396536054",
+        "name": "OSM Motorcycle Parking (way/396536054)",
+        "address": "Nagpur Road Network, Sitabuldi, Nagpur, Maharashtra",
+        "street_name": "Nagpur Road Network",
+        "area_name": "Sitabuldi",
+        "is_side_lane": false,
+        "latitude": 21.1498996,
+        "longitude": 79.0898604,
+        "capacity": 0,
+        "vehicle_types": [
+          "TWO_WHEELER"
+        ],
+        "legal_status": "UNVERIFIED",
+        "source": "OSM",
+        "verification_method": "OpenStreetMap Overpass import (unverified field status)",
+        "is_demo": false,
+        "osm_tags": {
+          "amenity": "motorcycle_parking"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.0811661,
+          21.1713528
+        ]
+      },
+      "properties": {
+        "osm_id": "way/463130899",
+        "name": "OSM Parking (way/463130899)",
+        "address": "Nagpur Road Network, Nagpur, Nagpur, Maharashtra",
+        "street_name": "Nagpur Road Network",
+        "area_name": "Nagpur",
+        "is_side_lane": false,
+        "latitude": 21.1713528,
+        "longitude": 79.0811661,
+        "capacity": 0,
+        "vehicle_types": [
+          "CAR",
+          "TWO_WHEELER"
+        ],
+        "legal_status": "PROHIBITED",
+        "source": "OSM",
+        "verification_method": "OpenStreetMap Overpass import (unverified field status)",
+        "is_demo": false,
+        "osm_tags": {
+          "access": "private",
+          "amenity": "parking",
+          "parking": "surface"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.0704839,
+          21.1231546
+        ]
+      },
+      "properties": {
+        "osm_id": "way/554219926",
+        "name": "OSM Parking (way/554219926)",
+        "address": "Nagpur Road Network, Nagpur, Nagpur, Maharashtra",
+        "street_name": "Nagpur Road Network",
+        "area_name": "Nagpur",
+        "is_side_lane": false,
+        "latitude": 21.1231546,
+        "longitude": 79.0704839,
+        "capacity": 0,
+        "vehicle_types": [
+          "CAR",
+          "TWO_WHEELER"
+        ],
+        "legal_status": "UNVERIFIED",
+        "source": "OSM",
+        "verification_method": "OpenStreetMap Overpass import (unverified field status)",
+        "is_demo": false,
+        "osm_tags": {
+          "amenity": "parking",
+          "building": "parking"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.0795803,
+          21.1714086
+        ]
+      },
+      "properties": {
+        "osm_id": "way/616867312",
+        "name": "OSM Parking (way/616867312)",
+        "address": "Nagpur Road Network, Nagpur, Nagpur, Maharashtra",
+        "street_name": "Nagpur Road Network",
+        "area_name": "Nagpur",
+        "is_side_lane": false,
+        "latitude": 21.1714086,
+        "longitude": 79.0795803,
+        "capacity": 0,
+        "vehicle_types": [
+          "CAR",
+          "TWO_WHEELER"
+        ],
+        "legal_status": "UNVERIFIED",
+        "source": "OSM",
+        "verification_method": "OpenStreetMap Overpass import (unverified field status)",
+        "is_demo": false,
+        "osm_tags": {
+          "amenity": "parking"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.0905015,
+          21.1247523
+        ]
+      },
+      "properties": {
+        "osm_id": "way/657136115",
+        "name": "OSM Parking (way/657136115)",
+        "address": "Nagpur Road Network, Nagpur, Nagpur, Maharashtra",
+        "street_name": "Nagpur Road Network",
+        "area_name": "Nagpur",
+        "is_side_lane": false,
+        "latitude": 21.1247523,
+        "longitude": 79.0905015,
+        "capacity": 0,
+        "vehicle_types": [
+          "CAR",
+          "TWO_WHEELER"
+        ],
+        "legal_status": "UNVERIFIED",
+        "source": "OSM",
+        "verification_method": "OpenStreetMap Overpass import (unverified field status)",
+        "is_demo": false,
+        "osm_tags": {
+          "amenity": "parking",
+          "parking": "sheds"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.0501267,
+          21.1226299
+        ]
+      },
+      "properties": {
+        "osm_id": "way/1058893385",
+        "name": "OSM Motorcycle Parking (way/1058893385)",
+        "address": "Nagpur Road Network, Nagpur, Nagpur, Maharashtra",
+        "street_name": "Nagpur Road Network",
+        "area_name": "Nagpur",
+        "is_side_lane": false,
+        "latitude": 21.1226299,
+        "longitude": 79.0501267,
+        "capacity": 0,
+        "vehicle_types": [
+          "TWO_WHEELER"
+        ],
+        "legal_status": "PROHIBITED",
+        "source": "OSM",
+        "verification_method": "OpenStreetMap Overpass import (unverified field status)",
+        "is_demo": false,
+        "osm_tags": {
+          "access": "private",
+          "amenity": "motorcycle_parking",
+          "covered": "yes"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.0507686,
+          21.1225932
+        ]
+      },
+      "properties": {
+        "osm_id": "way/1058893386",
+        "name": "OSM Motorcycle Parking (way/1058893386)",
+        "address": "Nagpur Road Network, Nagpur, Nagpur, Maharashtra",
+        "street_name": "Nagpur Road Network",
+        "area_name": "Nagpur",
+        "is_side_lane": false,
+        "latitude": 21.1225932,
+        "longitude": 79.0507686,
+        "capacity": 0,
+        "vehicle_types": [
+          "TWO_WHEELER"
+        ],
+        "legal_status": "PROHIBITED",
+        "source": "OSM",
+        "verification_method": "OpenStreetMap Overpass import (unverified field status)",
+        "is_demo": false,
+        "osm_tags": {
+          "access": "private",
+          "amenity": "motorcycle_parking",
+          "covered": "yes"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.0494322,
+          21.1221433
+        ]
+      },
+      "properties": {
+        "osm_id": "way/1058893388",
+        "name": "OSM Motorcycle Parking (way/1058893388)",
+        "address": "Nagpur Road Network, Nagpur, Nagpur, Maharashtra",
+        "street_name": "Nagpur Road Network",
+        "area_name": "Nagpur",
+        "is_side_lane": false,
+        "latitude": 21.1221433,
+        "longitude": 79.0494322,
+        "capacity": 0,
+        "vehicle_types": [
+          "TWO_WHEELER"
+        ],
+        "legal_status": "PROHIBITED",
+        "source": "OSM",
+        "verification_method": "OpenStreetMap Overpass import (unverified field status)",
+        "is_demo": false,
+        "osm_tags": {
+          "access": "private",
+          "amenity": "motorcycle_parking",
+          "covered": "yes"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.0511484,
+          21.1225527
+        ]
+      },
+      "properties": {
+        "osm_id": "way/1059541305",
+        "name": "OSM Parking (way/1059541305)",
+        "address": "Nagpur Road Network, Nagpur, Nagpur, Maharashtra",
+        "street_name": "Nagpur Road Network",
+        "area_name": "Nagpur",
+        "is_side_lane": true,
+        "latitude": 21.1225527,
+        "longitude": 79.0511484,
+        "capacity": 0,
+        "vehicle_types": [
+          "CAR",
+          "TWO_WHEELER"
+        ],
+        "legal_status": "UNVERIFIED",
+        "source": "OSM",
+        "verification_method": "OpenStreetMap Overpass import (unverified field status)",
+        "is_demo": false,
+        "osm_tags": {
+          "access": "yes",
+          "amenity": "parking",
+          "fee": "no",
+          "operator": "Visitor's Parking",
+          "parking": "street_side"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.0519905,
+          21.1228209
+        ]
+      },
+      "properties": {
+        "osm_id": "way/1059541308",
+        "name": "OSM Parking (way/1059541308)",
+        "address": "Nagpur Road Network, Nagpur, Nagpur, Maharashtra",
+        "street_name": "Nagpur Road Network",
+        "area_name": "Nagpur",
+        "is_side_lane": true,
+        "latitude": 21.1228209,
+        "longitude": 79.0519905,
+        "capacity": 0,
+        "vehicle_types": [
+          "CAR",
+          "TWO_WHEELER"
+        ],
+        "legal_status": "PROHIBITED",
+        "source": "OSM",
+        "verification_method": "OpenStreetMap Overpass import (unverified field status)",
+        "is_demo": false,
+        "osm_tags": {
+          "access": "private",
+          "amenity": "parking",
+          "parking": "street_side"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.0528178,
+          21.122374
+        ]
+      },
+      "properties": {
+        "osm_id": "way/1059541309",
+        "name": "OSM Parking (way/1059541309)",
+        "address": "Nagpur Road Network, Nagpur, Nagpur, Maharashtra",
+        "street_name": "Nagpur Road Network",
+        "area_name": "Nagpur",
+        "is_side_lane": true,
+        "latitude": 21.122374,
+        "longitude": 79.0528178,
+        "capacity": 0,
+        "vehicle_types": [
+          "CAR",
+          "TWO_WHEELER"
+        ],
+        "legal_status": "PROHIBITED",
+        "source": "OSM",
+        "verification_method": "OpenStreetMap Overpass import (unverified field status)",
+        "is_demo": false,
+        "osm_tags": {
+          "access": "private",
+          "amenity": "parking",
+          "parking": "street_side"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.0528212,
+          21.1222345
+        ]
+      },
+      "properties": {
+        "osm_id": "way/1059541310",
+        "name": "OSM Parking (way/1059541310)",
+        "address": "Nagpur Road Network, Nagpur, Nagpur, Maharashtra",
+        "street_name": "Nagpur Road Network",
+        "area_name": "Nagpur",
+        "is_side_lane": true,
+        "latitude": 21.1222345,
+        "longitude": 79.0528212,
+        "capacity": 0,
+        "vehicle_types": [
+          "CAR",
+          "TWO_WHEELER"
+        ],
+        "legal_status": "PROHIBITED",
+        "source": "OSM",
+        "verification_method": "OpenStreetMap Overpass import (unverified field status)",
+        "is_demo": false,
+        "osm_tags": {
+          "access": "private",
+          "amenity": "parking",
+          "parking": "street_side"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.0518447,
+          21.1216158
+        ]
+      },
+      "properties": {
+        "osm_id": "way/1059541313",
+        "name": "OSM Parking (way/1059541313)",
+        "address": "Nagpur Road Network, Nagpur, Nagpur, Maharashtra",
+        "street_name": "Nagpur Road Network",
+        "area_name": "Nagpur",
+        "is_side_lane": false,
+        "latitude": 21.1216158,
+        "longitude": 79.0518447,
+        "capacity": 0,
+        "vehicle_types": [
+          "CAR",
+          "TWO_WHEELER"
+        ],
+        "legal_status": "UNVERIFIED",
+        "source": "OSM",
+        "verification_method": "OpenStreetMap Overpass import (unverified field status)",
+        "is_demo": false,
+        "osm_tags": {
+          "access": "customers",
+          "amenity": "parking",
+          "fee": "no",
+          "parking": "surface"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.053393,
+          21.1245751
+        ]
+      },
+      "properties": {
+        "osm_id": "way/1069557528",
+        "name": "OSM Motorcycle Parking (way/1069557528)",
+        "address": "Nagpur Road Network, Nagpur, Nagpur, Maharashtra",
+        "street_name": "Nagpur Road Network",
+        "area_name": "Nagpur",
+        "is_side_lane": false,
+        "latitude": 21.1245751,
+        "longitude": 79.053393,
+        "capacity": 10,
+        "vehicle_types": [
+          "TWO_WHEELER"
+        ],
+        "legal_status": "UNVERIFIED",
+        "source": "OSM",
+        "verification_method": "OpenStreetMap Overpass import (unverified field status)",
+        "is_demo": false,
+        "osm_tags": {
+          "amenity": "motorcycle_parking",
+          "capacity": "10",
+          "covered": "yes"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.0620513,
+          21.1769756
+        ]
+      },
+      "properties": {
+        "osm_id": "way/1119416834",
+        "name": "OSM Motorcycle Parking (way/1119416834)",
+        "address": "Nagpur Road Network, Nagpur, Nagpur, Maharashtra",
+        "street_name": "Nagpur Road Network",
+        "area_name": "Nagpur",
+        "is_side_lane": false,
+        "latitude": 21.1769756,
+        "longitude": 79.0620513,
+        "capacity": 200,
+        "vehicle_types": [
+          "TWO_WHEELER"
+        ],
+        "legal_status": "UNVERIFIED",
+        "source": "OSM",
+        "verification_method": "OpenStreetMap Overpass import (unverified field status)",
+        "is_demo": false,
+        "osm_tags": {
+          "amenity": "motorcycle_parking",
+          "capacity": "200",
+          "covered": "no"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.0612612,
+          21.1781883
+        ]
+      },
+      "properties": {
+        "osm_id": "way/1119416842",
+        "name": "OSM Motorcycle Parking (way/1119416842)",
+        "address": "Nagpur Road Network, Nagpur, Nagpur, Maharashtra",
+        "street_name": "Nagpur Road Network",
+        "area_name": "Nagpur",
+        "is_side_lane": false,
+        "latitude": 21.1781883,
+        "longitude": 79.0612612,
+        "capacity": 300,
+        "vehicle_types": [
+          "TWO_WHEELER"
+        ],
+        "legal_status": "UNVERIFIED",
+        "source": "OSM",
+        "verification_method": "OpenStreetMap Overpass import (unverified field status)",
+        "is_demo": false,
+        "osm_tags": {
+          "amenity": "motorcycle_parking",
+          "capacity": "300",
+          "covered": "no"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.0614934,
+          21.1775605
+        ]
+      },
+      "properties": {
+        "osm_id": "way/1119416843",
+        "name": "OSM Parking (way/1119416843)",
+        "address": "Nagpur Road Network, Nagpur, Nagpur, Maharashtra",
+        "street_name": "Nagpur Road Network",
+        "area_name": "Nagpur",
+        "is_side_lane": false,
+        "latitude": 21.1775605,
+        "longitude": 79.0614934,
+        "capacity": 0,
+        "vehicle_types": [
+          "CAR",
+          "TWO_WHEELER"
+        ],
+        "legal_status": "PROHIBITED",
+        "source": "OSM",
+        "verification_method": "OpenStreetMap Overpass import (unverified field status)",
+        "is_demo": false,
+        "osm_tags": {
+          "access": "private",
+          "amenity": "parking",
+          "parking": "surface"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.0596353,
+          21.1777036
+        ]
+      },
+      "properties": {
+        "osm_id": "way/1119416844",
+        "name": "OSM Motorcycle Parking (way/1119416844)",
+        "address": "Nagpur Road Network, Nagpur, Nagpur, Maharashtra",
+        "street_name": "Nagpur Road Network",
+        "area_name": "Nagpur",
+        "is_side_lane": false,
+        "latitude": 21.1777036,
+        "longitude": 79.0596353,
+        "capacity": 100,
+        "vehicle_types": [
+          "TWO_WHEELER"
+        ],
+        "legal_status": "UNVERIFIED",
+        "source": "OSM",
+        "verification_method": "OpenStreetMap Overpass import (unverified field status)",
+        "is_demo": false,
+        "osm_tags": {
+          "amenity": "motorcycle_parking",
+          "capacity": "100",
+          "covered": "no"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.0601765,
+          21.1754628
+        ]
+      },
+      "properties": {
+        "osm_id": "way/1119416858",
+        "name": "OSM Motorcycle Parking (way/1119416858)",
+        "address": "Nagpur Road Network, Nagpur, Nagpur, Maharashtra",
+        "street_name": "Nagpur Road Network",
+        "area_name": "Nagpur",
+        "is_side_lane": false,
+        "latitude": 21.1754628,
+        "longitude": 79.0601765,
+        "capacity": 0,
+        "vehicle_types": [
+          "TWO_WHEELER"
+        ],
+        "legal_status": "UNVERIFIED",
+        "source": "OSM",
+        "verification_method": "OpenStreetMap Overpass import (unverified field status)",
+        "is_demo": false,
+        "osm_tags": {
+          "amenity": "motorcycle_parking"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.0604895,
+          21.1753193
+        ]
+      },
+      "properties": {
+        "osm_id": "way/1119416859",
+        "name": "OSM Parking (way/1119416859)",
+        "address": "Nagpur Road Network, Nagpur, Nagpur, Maharashtra",
+        "street_name": "Nagpur Road Network",
+        "area_name": "Nagpur",
+        "is_side_lane": false,
+        "latitude": 21.1753193,
+        "longitude": 79.0604895,
+        "capacity": 0,
+        "vehicle_types": [
+          "CAR",
+          "TWO_WHEELER"
+        ],
+        "legal_status": "UNVERIFIED",
+        "source": "OSM",
+        "verification_method": "OpenStreetMap Overpass import (unverified field status)",
+        "is_demo": false,
+        "osm_tags": {
+          "amenity": "parking",
+          "operator": "RCOEM"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.0614718,
+          21.1778776
+        ]
+      },
+      "properties": {
+        "osm_id": "way/1119416874",
+        "name": "OSM Parking (way/1119416874)",
+        "address": "Nagpur Road Network, Nagpur, Nagpur, Maharashtra",
+        "street_name": "Nagpur Road Network",
+        "area_name": "Nagpur",
+        "is_side_lane": true,
+        "latitude": 21.1778776,
+        "longitude": 79.0614718,
+        "capacity": 0,
+        "vehicle_types": [
+          "CAR",
+          "TWO_WHEELER"
+        ],
+        "legal_status": "UNVERIFIED",
+        "source": "OSM",
+        "verification_method": "OpenStreetMap Overpass import (unverified field status)",
+        "is_demo": false,
+        "osm_tags": {
+          "amenity": "parking",
+          "parking": "street_side"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.0510183,
+          21.1237785
+        ]
+      },
+      "properties": {
+        "osm_id": "way/1150930048",
+        "name": "OSM Parking (way/1150930048)",
+        "address": "Nagpur Road Network, Nagpur, Nagpur, Maharashtra",
+        "street_name": "Nagpur Road Network",
+        "area_name": "Nagpur",
+        "is_side_lane": false,
+        "latitude": 21.1237785,
+        "longitude": 79.0510183,
+        "capacity": 0,
+        "vehicle_types": [
+          "CAR",
+          "TWO_WHEELER"
+        ],
+        "legal_status": "UNVERIFIED",
+        "source": "OSM",
+        "verification_method": "OpenStreetMap Overpass import (unverified field status)",
+        "is_demo": false,
+        "osm_tags": {
+          "access": "customers",
+          "amenity": "parking",
+          "fee": "no",
+          "parking": "surface"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.0514821,
+          21.1243946
+        ]
+      },
+      "properties": {
+        "osm_id": "way/1150930049",
+        "name": "OSM Parking (way/1150930049)",
+        "address": "Nagpur Road Network, Nagpur, Nagpur, Maharashtra",
+        "street_name": "Nagpur Road Network",
+        "area_name": "Nagpur",
+        "is_side_lane": false,
+        "latitude": 21.1243946,
+        "longitude": 79.0514821,
+        "capacity": 0,
+        "vehicle_types": [
+          "CAR",
+          "TWO_WHEELER"
+        ],
+        "legal_status": "UNVERIFIED",
+        "source": "OSM",
+        "verification_method": "OpenStreetMap Overpass import (unverified field status)",
+        "is_demo": false,
+        "osm_tags": {
+          "access": "customers",
+          "amenity": "parking",
+          "fee": "no",
+          "parking": "surface"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.0504507,
+          21.123101
+        ]
+      },
+      "properties": {
+        "osm_id": "way/1150930052",
+        "name": "OSM Parking (way/1150930052)",
+        "address": "Nagpur Road Network, Nagpur, Nagpur, Maharashtra",
+        "street_name": "Nagpur Road Network",
+        "area_name": "Nagpur",
+        "is_side_lane": false,
+        "latitude": 21.123101,
+        "longitude": 79.0504507,
+        "capacity": 0,
+        "vehicle_types": [
+          "CAR",
+          "TWO_WHEELER"
+        ],
+        "legal_status": "UNVERIFIED",
+        "source": "OSM",
+        "verification_method": "OpenStreetMap Overpass import (unverified field status)",
+        "is_demo": false,
+        "osm_tags": {
+          "access": "customers",
+          "amenity": "parking",
+          "fee": "no",
+          "parking": "surface"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.0793488,
+          21.1862218
+        ]
+      },
+      "properties": {
+        "osm_id": "way/1168293417",
+        "name": "OSM Parking (way/1168293417)",
+        "address": "Nagpur Road Network, Nagpur, Nagpur, Maharashtra",
+        "street_name": "Nagpur Road Network",
+        "area_name": "Nagpur",
+        "is_side_lane": false,
+        "latitude": 21.1862218,
+        "longitude": 79.0793488,
+        "capacity": 50,
+        "vehicle_types": [
+          "CAR",
+          "TWO_WHEELER"
+        ],
+        "legal_status": "UNVERIFIED",
+        "source": "OSM",
+        "verification_method": "OpenStreetMap Overpass import (unverified field status)",
+        "is_demo": false,
+        "osm_tags": {
+          "access": "customers",
+          "amenity": "parking",
+          "capacity": "50",
+          "fee": "no",
+          "lit": "yes",
+          "orientation": "diagonal",
+          "parking": "surface",
+          "smoothness": "excellent",
+          "supervised": "yes",
+          "surface": "concrete"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.0806943,
+          21.150168
+        ]
+      },
+      "properties": {
+        "osm_id": "way/1225840506",
+        "name": "OSM Parking (way/1225840506)",
+        "address": "Nagpur Road Network, Nagpur, Nagpur, Maharashtra",
+        "street_name": "Nagpur Road Network",
+        "area_name": "Nagpur",
+        "is_side_lane": false,
+        "latitude": 21.150168,
+        "longitude": 79.0806943,
+        "capacity": 0,
+        "vehicle_types": [
+          "CAR",
+          "TWO_WHEELER"
+        ],
+        "legal_status": "UNVERIFIED",
+        "source": "OSM",
+        "verification_method": "OpenStreetMap Overpass import (unverified field status)",
+        "is_demo": false,
+        "osm_tags": {
+          "amenity": "parking"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.0881083,
+          21.126303
+        ]
+      },
+      "properties": {
+        "osm_id": "way/1241307540",
+        "name": "OSM Parking Space (way/1241307540)",
+        "address": "Nagpur Road Network, Nagpur, Nagpur, Maharashtra",
+        "street_name": "Nagpur Road Network",
+        "area_name": "Nagpur",
+        "is_side_lane": false,
+        "latitude": 21.126303,
+        "longitude": 79.0881083,
+        "capacity": 0,
+        "vehicle_types": [
+          "CAR",
+          "TWO_WHEELER"
+        ],
+        "legal_status": "UNVERIFIED",
+        "source": "OSM",
+        "verification_method": "OpenStreetMap Overpass import (unverified field status)",
+        "is_demo": false,
+        "osm_tags": {
+          "amenity": "parking_space"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.0978819,
+          21.1422658
+        ]
+      },
+      "properties": {
+        "osm_id": "way/1242956545",
+        "name": "OSM Parking Space (way/1242956545)",
+        "address": "Nagpur Road Network, Nagpur, Nagpur, Maharashtra",
+        "street_name": "Nagpur Road Network",
+        "area_name": "Nagpur",
+        "is_side_lane": false,
+        "latitude": 21.1422658,
+        "longitude": 79.0978819,
+        "capacity": 0,
+        "vehicle_types": [
+          "CAR",
+          "TWO_WHEELER"
+        ],
+        "legal_status": "UNVERIFIED",
+        "source": "OSM",
+        "verification_method": "OpenStreetMap Overpass import (unverified field status)",
+        "is_demo": false,
+        "osm_tags": {
+          "amenity": "parking_space"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.0919139,
+          21.136731
+        ]
+      },
+      "properties": {
+        "osm_id": "way/1251505028",
+        "name": "OSM Parking (way/1251505028)",
+        "address": "Nagpur Road Network, Nagpur, Nagpur, Maharashtra",
+        "street_name": "Nagpur Road Network",
+        "area_name": "Nagpur",
+        "is_side_lane": false,
+        "latitude": 21.136731,
+        "longitude": 79.0919139,
+        "capacity": 0,
+        "vehicle_types": [
+          "CAR",
+          "TWO_WHEELER"
+        ],
+        "legal_status": "UNVERIFIED",
+        "source": "OSM",
+        "verification_method": "OpenStreetMap Overpass import (unverified field status)",
+        "is_demo": false,
+        "osm_tags": {
+          "amenity": "parking"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.1018021,
+          21.1390912
+        ]
+      },
+      "properties": {
+        "osm_id": "way/1258289367",
+        "name": "OSM Parking Space (way/1258289367)",
+        "address": "Nagpur Road Network, Nagpur, Nagpur, Maharashtra",
+        "street_name": "Nagpur Road Network",
+        "area_name": "Nagpur",
+        "is_side_lane": false,
+        "latitude": 21.1390912,
+        "longitude": 79.1018021,
+        "capacity": 0,
+        "vehicle_types": [
+          "CAR",
+          "TWO_WHEELER"
+        ],
+        "legal_status": "UNVERIFIED",
+        "source": "OSM",
+        "verification_method": "OpenStreetMap Overpass import (unverified field status)",
+        "is_demo": false,
+        "osm_tags": {
+          "amenity": "parking_space"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.1001594,
+          21.1295773
+        ]
+      },
+      "properties": {
+        "osm_id": "way/1258559995",
+        "name": "OSM Parking Space (way/1258559995)",
+        "address": "Nagpur Road Network, Nagpur, Nagpur, Maharashtra",
+        "street_name": "Nagpur Road Network",
+        "area_name": "Nagpur",
+        "is_side_lane": false,
+        "latitude": 21.1295773,
+        "longitude": 79.1001594,
+        "capacity": 0,
+        "vehicle_types": [
+          "CAR",
+          "TWO_WHEELER"
+        ],
+        "legal_status": "UNVERIFIED",
+        "source": "OSM",
+        "verification_method": "OpenStreetMap Overpass import (unverified field status)",
+        "is_demo": false,
+        "osm_tags": {
+          "amenity": "parking_space"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.1076221,
+          21.1410962
+        ]
+      },
+      "properties": {
+        "osm_id": "way/1258759023",
+        "name": "OSM Parking Space (way/1258759023)",
+        "address": "Nagpur Road Network, Nagpur, Nagpur, Maharashtra",
+        "street_name": "Nagpur Road Network",
+        "area_name": "Nagpur",
+        "is_side_lane": false,
+        "latitude": 21.1410962,
+        "longitude": 79.1076221,
+        "capacity": 0,
+        "vehicle_types": [
+          "CAR",
+          "TWO_WHEELER"
+        ],
+        "legal_status": "UNVERIFIED",
+        "source": "OSM",
+        "verification_method": "OpenStreetMap Overpass import (unverified field status)",
+        "is_demo": false,
+        "osm_tags": {
+          "amenity": "parking_space"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.1128715,
+          21.1421786
+        ]
+      },
+      "properties": {
+        "osm_id": "way/1258972331",
+        "name": "OSM Parking (way/1258972331)",
+        "address": "Nagpur Road Network, Nagpur, Nagpur, Maharashtra",
+        "street_name": "Nagpur Road Network",
+        "area_name": "Nagpur",
+        "is_side_lane": false,
+        "latitude": 21.1421786,
+        "longitude": 79.1128715,
+        "capacity": 0,
+        "vehicle_types": [
+          "CAR",
+          "TWO_WHEELER"
+        ],
+        "legal_status": "UNVERIFIED",
+        "source": "OSM",
+        "verification_method": "OpenStreetMap Overpass import (unverified field status)",
+        "is_demo": false,
+        "osm_tags": {
+          "amenity": "parking"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.1027998,
+          21.1497132
+        ]
+      },
+      "properties": {
+        "osm_id": "way/1259069949",
+        "name": "OSM Parking (way/1259069949)",
+        "address": "Nagpur Road Network, Nagpur, Nagpur, Maharashtra",
+        "street_name": "Nagpur Road Network",
+        "area_name": "Nagpur",
+        "is_side_lane": false,
+        "latitude": 21.1497132,
+        "longitude": 79.1027998,
+        "capacity": 0,
+        "vehicle_types": [
+          "CAR",
+          "TWO_WHEELER"
+        ],
+        "legal_status": "UNVERIFIED",
+        "source": "OSM",
+        "verification_method": "OpenStreetMap Overpass import (unverified field status)",
+        "is_demo": false,
+        "osm_tags": {
+          "amenity": "parking"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.1096195,
+          21.1462613
+        ]
+      },
+      "properties": {
+        "osm_id": "way/1259598638",
+        "name": "OSM Parking (way/1259598638)",
+        "address": "Nagpur Road Network, Nagpur, Nagpur, Maharashtra",
+        "street_name": "Nagpur Road Network",
+        "area_name": "Nagpur",
+        "is_side_lane": false,
+        "latitude": 21.1462613,
+        "longitude": 79.1096195,
+        "capacity": 0,
+        "vehicle_types": [
+          "CAR",
+          "TWO_WHEELER"
+        ],
+        "legal_status": "UNVERIFIED",
+        "source": "OSM",
+        "verification_method": "OpenStreetMap Overpass import (unverified field status)",
+        "is_demo": false,
+        "osm_tags": {
+          "amenity": "parking"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.0967011,
+          21.1365806
+        ]
+      },
+      "properties": {
+        "osm_id": "way/1259656572",
+        "name": "OSM Parking (way/1259656572)",
+        "address": "Nagpur Road Network, Nagpur, Nagpur, Maharashtra",
+        "street_name": "Nagpur Road Network",
+        "area_name": "Nagpur",
+        "is_side_lane": false,
+        "latitude": 21.1365806,
+        "longitude": 79.0967011,
+        "capacity": 0,
+        "vehicle_types": [
+          "CAR",
+          "TWO_WHEELER"
+        ],
+        "legal_status": "UNVERIFIED",
+        "source": "OSM",
+        "verification_method": "OpenStreetMap Overpass import (unverified field status)",
+        "is_demo": false,
+        "osm_tags": {
+          "amenity": "parking"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.0951738,
+          21.1365251
+        ]
+      },
+      "properties": {
+        "osm_id": "way/1265412240",
+        "name": "OSM Parking (way/1265412240)",
+        "address": "Nagpur Road Network, Nagpur, Nagpur, Maharashtra",
+        "street_name": "Nagpur Road Network",
+        "area_name": "Nagpur",
+        "is_side_lane": false,
+        "latitude": 21.1365251,
+        "longitude": 79.0951738,
+        "capacity": 0,
+        "vehicle_types": [
+          "CAR",
+          "TWO_WHEELER"
+        ],
+        "legal_status": "PROHIBITED",
+        "source": "OSM",
+        "verification_method": "OpenStreetMap Overpass import (unverified field status)",
+        "is_demo": false,
+        "osm_tags": {
+          "access": "private",
+          "amenity": "parking"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.0983298,
+          21.1481279
+        ]
+      },
+      "properties": {
+        "osm_id": "way/1270373616",
+        "name": "OSM Parking (way/1270373616)",
+        "address": "Nagpur Road Network, Nagpur, Nagpur, Maharashtra",
+        "street_name": "Nagpur Road Network",
+        "area_name": "Nagpur",
+        "is_side_lane": false,
+        "latitude": 21.1481279,
+        "longitude": 79.0983298,
+        "capacity": 0,
+        "vehicle_types": [
+          "CAR",
+          "TWO_WHEELER"
+        ],
+        "legal_status": "UNVERIFIED",
+        "source": "OSM",
+        "verification_method": "OpenStreetMap Overpass import (unverified field status)",
+        "is_demo": false,
+        "osm_tags": {
+          "amenity": "parking"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.1006292,
+          21.1340569
+        ]
+      },
+      "properties": {
+        "osm_id": "way/1274055023",
+        "name": "OSM Parking Space (way/1274055023)",
+        "address": "Nagpur Road Network, Nagpur, Nagpur, Maharashtra",
+        "street_name": "Nagpur Road Network",
+        "area_name": "Nagpur",
+        "is_side_lane": false,
+        "latitude": 21.1340569,
+        "longitude": 79.1006292,
+        "capacity": 0,
+        "vehicle_types": [
+          "CAR",
+          "TWO_WHEELER"
+        ],
+        "legal_status": "UNVERIFIED",
+        "source": "OSM",
+        "verification_method": "OpenStreetMap Overpass import (unverified field status)",
+        "is_demo": false,
+        "osm_tags": {
+          "amenity": "parking_space"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.1008183,
+          21.1342515
+        ]
+      },
+      "properties": {
+        "osm_id": "way/1274055025",
+        "name": "OSM Parking Space (way/1274055025)",
+        "address": "Nagpur Road Network, Nagpur, Nagpur, Maharashtra",
+        "street_name": "Nagpur Road Network",
+        "area_name": "Nagpur",
+        "is_side_lane": false,
+        "latitude": 21.1342515,
+        "longitude": 79.1008183,
+        "capacity": 0,
+        "vehicle_types": [
+          "CAR",
+          "TWO_WHEELER"
+        ],
+        "legal_status": "UNVERIFIED",
+        "source": "OSM",
+        "verification_method": "OpenStreetMap Overpass import (unverified field status)",
+        "is_demo": false,
+        "osm_tags": {
+          "amenity": "parking_space"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.0902703,
+          21.1365861
+        ]
+      },
+      "properties": {
+        "osm_id": "way/1274369299",
+        "name": "OSM Parking (way/1274369299)",
+        "address": "Nagpur Road Network, Nagpur, Nagpur, Maharashtra",
+        "street_name": "Nagpur Road Network",
+        "area_name": "Nagpur",
+        "is_side_lane": false,
+        "latitude": 21.1365861,
+        "longitude": 79.0902703,
+        "capacity": 0,
+        "vehicle_types": [
+          "CAR",
+          "TWO_WHEELER"
+        ],
+        "legal_status": "UNVERIFIED",
+        "source": "OSM",
+        "verification_method": "OpenStreetMap Overpass import (unverified field status)",
+        "is_demo": false,
+        "osm_tags": {
+          "amenity": "parking"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.0931945,
+          21.1398555
+        ]
+      },
+      "properties": {
+        "osm_id": "way/1283616552",
+        "name": "OSM Parking (way/1283616552)",
+        "address": "Nagpur Road Network, Nagpur, Nagpur, Maharashtra",
+        "street_name": "Nagpur Road Network",
+        "area_name": "Nagpur",
+        "is_side_lane": false,
+        "latitude": 21.1398555,
+        "longitude": 79.0931945,
+        "capacity": 0,
+        "vehicle_types": [
+          "CAR",
+          "TWO_WHEELER"
+        ],
+        "legal_status": "UNVERIFIED",
+        "source": "OSM",
+        "verification_method": "OpenStreetMap Overpass import (unverified field status)",
+        "is_demo": false,
+        "osm_tags": {
+          "access": "yes",
+          "amenity": "parking",
+          "parking": "lane",
+          "surface": "asphalt"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.0877091,
+          21.1529661
+        ]
+      },
+      "properties": {
+        "osm_id": "way/1311698052",
+        "name": "OSM Parking (way/1311698052)",
+        "address": "Nagpur Road Network, Nagpur, Nagpur, Maharashtra",
+        "street_name": "Nagpur Road Network",
+        "area_name": "Nagpur",
+        "is_side_lane": false,
+        "latitude": 21.1529661,
+        "longitude": 79.0877091,
+        "capacity": 0,
+        "vehicle_types": [
+          "CAR",
+          "TWO_WHEELER"
+        ],
+        "legal_status": "UNVERIFIED",
+        "source": "OSM",
+        "verification_method": "OpenStreetMap Overpass import (unverified field status)",
+        "is_demo": false,
+        "osm_tags": {
+          "amenity": "parking"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.0520432,
+          21.1249493
+        ]
+      },
+      "properties": {
+        "osm_id": "relation/15552144",
+        "name": "OSM Parking (relation/15552144)",
+        "address": "Nagpur Road Network, Nagpur, Nagpur, Maharashtra",
+        "street_name": "Nagpur Road Network",
+        "area_name": "Nagpur",
+        "is_side_lane": false,
+        "latitude": 21.1249493,
+        "longitude": 79.0520432,
+        "capacity": 0,
+        "vehicle_types": [
+          "CAR",
+          "TWO_WHEELER"
+        ],
+        "legal_status": "UNVERIFIED",
+        "source": "OSM",
+        "verification_method": "OpenStreetMap Overpass import (unverified field status)",
+        "is_demo": false,
+        "osm_tags": {
+          "access": "customers",
+          "amenity": "parking",
+          "fee": "no",
+          "parking": "surface",
+          "type": "multipolygon"
+        }
+      }
+    }
+  ]
+}

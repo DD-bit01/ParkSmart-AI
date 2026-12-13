@@ -149,14 +149,131 @@ DEFAULT_OVERPASS_MIRRORS = [
     "https://overpass-api.de/api/interpreter",
 ]
 
+NOMINATIM_SEARCH_URL = "https://nominatim.openstreetmap.org/search"
+
+
+def transform_nominatim_elements(items: List[Dict[str, Any]]) -> Dict[str, Any]:
+    """Convert Nominatim OSM parking search results into GeoJSON FeatureCollection."""
+    features = []
+    seen_ids = set()
+
+    for item in items:
+        osm_type = item.get("osm_type", "node")
+        osm_num = item.get("osm_id")
+        if not osm_num:
+            continue
+        osm_id = f"{osm_type}/{osm_num}"
+        if osm_id in seen_ids:
+            continue
+        seen_ids.add(osm_id)
+
+        lat = float(item["lat"])
+        lon = float(item["lon"])
+        extratags = item.get("extratags") or {}
+        addr_details = item.get("address") or {}
+        item_type = item.get("type", "parking")
+
+        tags = {**extratags, "amenity": item_type}
+        access_tag = str(tags.get("access", "")).lower()
+        if access_tag in {"private", "no"}:
+            legal_status = "PROHIBITED"
+        else:
+            # Strict integrity: OSM discovery stays UNVERIFIED until local verification
+            legal_status = "UNVERIFIED"
+
+        display_parts = [p.strip() for p in str(item.get("display_name", "")).split(",") if p.strip()]
+        short_label = item.get("name") or (display_parts[0] if display_parts else f"OSM Parking ({osm_id})")
+        street = (
+            addr_details.get("road")
+            or (display_parts[0] if display_parts else "Nagpur Road Network")
+        )
+        area_name = (
+            addr_details.get("suburb")
+            or addr_details.get("neighbourhood")
+            or _infer_area_name(lat, lon, {"addr:suburb": item.get("display_name", "")})
+        )
+        address = ", ".join(display_parts[:4]) if display_parts else f"{street}, {area_name}, Nagpur"
+
+        parking_kind = str(tags.get("parking", "")).lower()
+        is_side = parking_kind in {"street_side", "lane"}
+
+        features.append(
+            {
+                "type": "Feature",
+                "geometry": {"type": "Point", "coordinates": [lon, lat]},
+                "properties": {
+                    "osm_id": osm_id,
+                    "name": f"{short_label} ({area_name})" if area_name not in short_label else short_label,
+                    "address": address,
+                    "street_name": street,
+                    "area_name": area_name,
+                    "is_side_lane": is_side,
+                    "latitude": lat,
+                    "longitude": lon,
+                    "capacity": _parse_capacity(tags.get("capacity")),
+                    "vehicle_types": _infer_vehicle_types(tags),
+                    "legal_status": legal_status,
+                    "source": "OSM",
+                    "verification_method": "OpenStreetMap Nominatim tag import (unverified local legality)",
+                    "is_demo": False,
+                    "osm_tags": tags,
+                },
+            }
+        )
+
+    return {
+        "type": "FeatureCollection",
+        "metadata": {
+            "attribution": "© OpenStreetMap contributors (ODbL)",
+            "fetched_at": datetime.now(timezone.utc).isoformat(),
+            "count": len(features),
+        },
+        "features": features,
+    }
+
+
+def fetch_nagpur_via_nominatim(
+    headers: Dict[str, str],
+    timeout_sec: float = 20.0,
+) -> List[Dict[str, Any]]:
+    """Query Nominatim for OSM-tagged parking facilities within Nagpur."""
+    import time
+
+    queries = [
+        ("[amenity=parking]", "79.02,21.21,79.16,21.08"),
+        ("[amenity=motorcycle_parking]", "79.02,21.21,79.16,21.08"),
+        ("[amenity=parking_space]", "79.02,21.21,79.16,21.08"),
+    ]
+    merged: Dict[str, Dict[str, Any]] = {}
+    with httpx.Client(timeout=timeout_sec, headers=headers) as client:
+        for q, viewbox in queries:
+            resp = client.get(
+                NOMINATIM_SEARCH_URL,
+                params={
+                    "q": q,
+                    "viewbox": viewbox,
+                    "bounded": 1,
+                    "format": "json",
+                    "limit": 50,
+                    "extratags": 1,
+                    "addressdetails": 1,
+                },
+            )
+            resp.raise_for_status()
+            for item in resp.json():
+                key = f"{item.get('osm_type')}/{item.get('osm_id')}"
+                merged[key] = item
+            time.sleep(1.05)
+    return list(merged.values())
+
 
 def fetch_and_save_nagpur_osm(
     overpass_url: Optional[str] = None,
     raw_path: Path = Path("data/raw/nagpur_osm_parking.json"),
     processed_path: Path = Path("data/processed/nagpur_osm_parking_processed.json"),
-    timeout_sec: float = 35.0,
+    timeout_sec: float = 25.0,
 ) -> Dict[str, Any]:
-    """Query Overpass API mirrors for Nagpur parking nodes/ways and write raw + processed GeoJSON."""
+    """Query Overpass API (with Nominatim fallback) for real Nagpur OSM parking locations."""
     raw_path.parent.mkdir(parents=True, exist_ok=True)
     processed_path.parent.mkdir(parents=True, exist_ok=True)
 
@@ -178,13 +295,24 @@ def fetch_and_save_nagpur_osm(
                 last_err = exc
                 continue
 
-    if raw_data is None:
-        raise RuntimeError(f"All Overpass mirrors failed or rejected query: {last_err}")
+    if raw_data is not None:
+        raw_path.write_text(json.dumps(raw_data, indent=2), encoding="utf-8")
+        processed = transform_overpass_elements(raw_data.get("elements", []))
+        processed_path.write_text(json.dumps(processed, indent=2), encoding="utf-8")
+        return processed
 
-    raw_path.write_text(json.dumps(raw_data, indent=2), encoding="utf-8")
-    processed = transform_overpass_elements(raw_data.get("elements", []))
-    processed_path.write_text(json.dumps(processed, indent=2), encoding="utf-8")
-    return processed
+    # Fallback to Nominatim OSM tag queries when Overpass mirrors block/timeout
+    try:
+        nom_items = fetch_nagpur_via_nominatim(headers=headers, timeout_sec=timeout_sec)
+        nom_raw = Path("data/raw/nagpur_osm_nominatim.json")
+        nom_raw.write_text(json.dumps(nom_items, indent=2), encoding="utf-8")
+        processed = transform_nominatim_elements(nom_items)
+        processed_path.write_text(json.dumps(processed, indent=2), encoding="utf-8")
+        return processed
+    except Exception as exc:
+        raise RuntimeError(
+            f"Overpass ({last_err}) and Nominatim fallback ({exc}) both failed."
+        )
 
 
 if __name__ == "__main__":

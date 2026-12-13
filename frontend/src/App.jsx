@@ -6,6 +6,7 @@ import DiscoveryPage from './pages/DiscoveryPage';
 import ParkingDetailsPage from './pages/ParkingDetailsPage';
 import AdminDashboardPage from './pages/AdminDashboardPage';
 import LoginPage from './pages/LoginPage';
+import VisionPage from './pages/VisionPage';
 
 export default function App() {
   return (
@@ -16,6 +17,7 @@ export default function App() {
           <main>
             <Routes>
               <Route path="/" element={<DiscoveryPage />} />
+              <Route path="/vision" element={<VisionPage />} />
               <Route path="/parking/:parkingId" element={<ParkingDetailsPage />} />
               <Route path="/admin" element={<AdminDashboardPage />} />
               <Route path="/login" element={<LoginPage />} />

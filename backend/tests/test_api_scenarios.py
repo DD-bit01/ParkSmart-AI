@@ -11,7 +11,8 @@ def test_health_and_demo_seed_endpoints(client):
     listing = client.get("/api/v1/parking")
     assert listing.status_code == 200
     items = listing.json()
-    assert len(items) == 8
+    assert len(items) >= 8
+    assert any(p["source"] == "OSM" and p["is_demo"] is False for p in items)
     assert any(p["area_name"] == "Sitabuldi" for p in items)
     assert any(p["area_name"] == "Dharampeth" for p in items)
     assert any(p["area_name"] == "Sadar" for p in items)
@@ -123,8 +124,9 @@ def test_rbac_protects_admin_endpoints(client, driver_headers, admin_headers):
     # Admin succeeds
     dash = client.get("/api/v1/admin/dashboard", headers=admin_headers)
     assert dash.status_code == 200
-    assert dash.json()["summary"]["total_registered_locations"] == 8
+    assert dash.json()["summary"]["total_registered_locations"] >= 8
     assert dash.json()["summary"]["demo_locations"] == 8
+    assert dash.json()["summary"]["real_verified_locations"] >= 1
 
 
 def test_scenario_osrm_unavailable_graceful_fallback(client):
@@ -149,3 +151,30 @@ def test_scenario_osrm_unavailable_graceful_fallback(client):
     assert body["provider"] == "FALLBACK_STRAIGHT_LINE"
     assert body["geometry"]["type"] == "LineString"
     assert "google_maps" in body["external_links"]
+
+
+def test_vision_analyze_endpoint_returns_annotated_slots(client):
+    import cv2
+    import numpy as np
+    from ml.vehicle_detection.detector import VehicleDetection
+
+    # Create blank 640x360 JPEG frame
+    frame = np.zeros((360, 640, 3), dtype=np.uint8)
+    ok, buf = cv2.imencode(".jpg", frame)
+    assert ok
+
+    mock_dets = [VehicleDetection(label="CAR", confidence=0.92, bbox=(45, 130, 175, 305))]
+    with patch(
+        "backend.app.api.v1.vision._detector.detect_vehicles",
+        return_value=mock_dets,
+    ):
+        resp = client.post(
+            "/api/v1/vision/analyze",
+            files={"image": ("bay.jpg", buf.tobytes(), "image/jpeg")},
+        )
+    assert resp.status_code == 200
+    data = resp.json()
+    assert data["total_mapped_slots"] == 4
+    assert data["occupied_slots"] == 1
+    assert data["available_slots"] == 3
+    assert data["annotated_image_data_url"].startswith("data:image/jpeg;base64,")

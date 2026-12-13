@@ -191,3 +191,67 @@ class YOLOParkingDetector:
             mapped_zones=mapped_zones,
             overlap_threshold=overlap_threshold,
         )
+
+    def annotate_image(
+        self,
+        image_bytes: bytes,
+        mapped_zones: Sequence[Dict[str, Any]],
+        overlap_threshold: float = 0.25,
+    ) -> Tuple[DetectionPipelineOutput, bytes]:
+        """Run detection + draw green/red parking slot polygons and vehicle boxes onto JPEG bytes."""
+        image_bgr = preprocess_parking_image(image_bytes)
+        detections = self.detect_vehicles(image_bgr)
+        output = match_detections_to_slots(
+            detections=detections,
+            mapped_zones=mapped_zones,
+            overlap_threshold=overlap_threshold,
+        )
+
+        canvas = image_bgr.copy()
+        slot_by_id = {s.slot_id: s for s in output.slot_results}
+
+        for idx, zone in enumerate(mapped_zones):
+            slot_id = str(zone.get("slot_id") or f"slot_{idx + 1}")
+            slot_res = slot_by_id.get(slot_id)
+            is_occ = slot_res.occupied if slot_res else False
+            color = (60, 40, 225) if is_occ else (80, 185, 16)  # BGR: Red=Occupied, Green=Free
+            status_txt = f"{slot_id}: {'OCCUPIED' if is_occ else 'FREE'}"
+
+            if "polygon" in zone and zone["polygon"]:
+                pts = np.array(zone["polygon"], dtype=np.int32).reshape((-1, 1, 2))
+                cv2.polylines(canvas, [pts], isClosed=True, color=color, thickness=3)
+                tx, ty = int(pts[0][0][0]), max(20, int(pts[0][0][1]) - 8)
+            else:
+                x1, y1, x2, y2 = [int(v) for v in zone["bbox"]]
+                cv2.rectangle(canvas, (x1, y1), (x2, y2), color, 3)
+                tx, ty = x1 + 4, max(20, y1 - 8)
+
+            cv2.putText(
+                canvas,
+                status_txt,
+                (tx, ty),
+                cv2.FONT_HERSHEY_SIMPLEX,
+                0.55,
+                color,
+                2,
+                cv2.LINE_AA,
+            )
+
+        for det in detections:
+            x1, y1, x2, y2 = [int(v) for v in det.bbox]
+            cv2.rectangle(canvas, (x1, y1), (x2, y2), (240, 160, 30), 2)
+            cv2.putText(
+                canvas,
+                f"{det.label} {det.confidence:.2f}",
+                (x1, min(canvas.shape[0] - 8, y2 + 18)),
+                cv2.FONT_HERSHEY_SIMPLEX,
+                0.5,
+                (240, 200, 60),
+                2,
+                cv2.LINE_AA,
+            )
+
+        ok, buf = cv2.imencode(".jpg", canvas, [int(cv2.IMWRITE_JPEG_QUALITY), 88])
+        if not ok:
+            raise ValueError("Failed to encode annotated frame.")
+        return output, buf.tobytes()

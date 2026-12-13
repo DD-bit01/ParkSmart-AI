@@ -1,0 +1,729 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.4 2390de5a",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-13T15:51:36Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+    {
+      "type": "node",
+      "id": 3143169178,
+      "lat": 21.160908,
+      "lon": 79.0912979,
+      "tags": {
+        "amenity": "parking",
+        "name": "Wahan Thikana"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3201880900,
+      "lat": 21.1291305,
+      "lon": 79.0677933,
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3937817699,
+      "lat": 21.1429155,
+      "lon": 79.0800518,
+      "tags": {
+        "amenity": "parking_space",
+        "capacity": "1"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5873566546,
+      "lat": 21.1077755,
+      "lon": 79.0695771,
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10238293576,
+      "lat": 21.1767595,
+      "lon": 79.0616622,
+      "tags": {
+        "access": "permit",
+        "amenity": "parking",
+        "operator": "RCOEM office parking",
+        "parking": "underground"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10899529933,
+      "lat": 21.1120506,
+      "lon": 79.1087165,
+      "tags": {
+        "access": "yes",
+        "amenity": "motorcycle_parking",
+        "covered": "no"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11807212773,
+      "lat": 21.1821528,
+      "lon": 79.114564,
+      "tags": {
+        "access": "customers",
+        "amenity": "parking_space",
+        "capacity": "50",
+        "covered": "yes",
+        "lit": "yes",
+        "surface": "concrete"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11911714409,
+      "lat": 21.1446347,
+      "lon": 79.1159677,
+      "tags": {
+        "amenity": "parking",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12596390243,
+      "lat": 21.184015,
+      "lon": 79.125436,
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12596432376,
+      "lat": 21.180477,
+      "lon": 79.1226509,
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "type": "way",
+      "id": 27112505,
+      "center": {
+        "lat": 21.1332726,
+        "lon": 79.0465285
+      },
+      "tags": {
+        "amenity": "parking",
+        "toilets:wheelchair": "no",
+        "wheelchair": "limited"
+      }
+    },
+    {
+      "type": "way",
+      "id": 189373919,
+      "center": {
+        "lat": 21.1206736,
+        "lon": 79.1143673
+      },
+      "tags": {
+        "access": "yes",
+        "amenity": "parking",
+        "park_ride": "yes"
+      }
+    },
+    {
+      "type": "way",
+      "id": 264887307,
+      "center": {
+        "lat": 21.0899113,
+        "lon": 79.056257
+      },
+      "tags": {
+        "amenity": "parking",
+        "parking": "surface"
+      }
+    },
+    {
+      "type": "way",
+      "id": 327124901,
+      "center": {
+        "lat": 21.1640025,
+        "lon": 79.0611874
+      },
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "type": "way",
+      "id": 387317194,
+      "center": {
+        "lat": 21.1276982,
+        "lon": 79.0680134
+      },
+      "tags": {
+        "amenity": "parking_space"
+      }
+    },
+    {
+      "type": "way",
+      "id": 387468043,
+      "center": {
+        "lat": 21.1245981,
+        "lon": 79.0904307
+      },
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "type": "way",
+      "id": 396536054,
+      "center": {
+        "lat": 21.1498996,
+        "lon": 79.0898604
+      },
+      "tags": {
+        "amenity": "motorcycle_parking"
+      }
+    },
+    {
+      "type": "way",
+      "id": 463130899,
+      "center": {
+        "lat": 21.1713528,
+        "lon": 79.0811661
+      },
+      "tags": {
+        "access": "private",
+        "amenity": "parking",
+        "parking": "surface"
+      }
+    },
+    {
+      "type": "way",
+      "id": 554219926,
+      "center": {
+        "lat": 21.1231546,
+        "lon": 79.0704839
+      },
+      "tags": {
+        "amenity": "parking",
+        "building": "parking"
+      }
+    },
+    {
+      "type": "way",
+      "id": 616867312,
+      "center": {
+        "lat": 21.1714086,
+        "lon": 79.0795803
+      },
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "type": "way",
+      "id": 657136115,
+      "center": {
+        "lat": 21.1247523,
+        "lon": 79.0905015
+      },
+      "tags": {
+        "amenity": "parking",
+        "parking": "sheds"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1058893385,
+      "center": {
+        "lat": 21.1226299,
+        "lon": 79.0501267
+      },
+      "tags": {
+        "access": "private",
+        "amenity": "motorcycle_parking",
+        "covered": "yes"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1058893386,
+      "center": {
+        "lat": 21.1225932,
+        "lon": 79.0507686
+      },
+      "tags": {
+        "access": "private",
+        "amenity": "motorcycle_parking",
+        "covered": "yes"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1058893388,
+      "center": {
+        "lat": 21.1221433,
+        "lon": 79.0494322
+      },
+      "tags": {
+        "access": "private",
+        "amenity": "motorcycle_parking",
+        "covered": "yes"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1059541305,
+      "center": {
+        "lat": 21.1225527,
+        "lon": 79.0511484
+      },
+      "tags": {
+        "access": "yes",
+        "amenity": "parking",
+        "fee": "no",
+        "operator": "Visitor's Parking",
+        "parking": "street_side"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1059541308,
+      "center": {
+        "lat": 21.1228209,
+        "lon": 79.0519905
+      },
+      "tags": {
+        "access": "private",
+        "amenity": "parking",
+        "parking": "street_side"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1059541309,
+      "center": {
+        "lat": 21.122374,
+        "lon": 79.0528178
+      },
+      "tags": {
+        "access": "private",
+        "amenity": "parking",
+        "parking": "street_side"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1059541310,
+      "center": {
+        "lat": 21.1222345,
+        "lon": 79.0528212
+      },
+      "tags": {
+        "access": "private",
+        "amenity": "parking",
+        "parking": "street_side"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1059541313,
+      "center": {
+        "lat": 21.1216158,
+        "lon": 79.0518447
+      },
+      "tags": {
+        "access": "customers",
+        "amenity": "parking",
+        "fee": "no",
+        "parking": "surface"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1069557528,
+      "center": {
+        "lat": 21.1245751,
+        "lon": 79.053393
+      },
+      "tags": {
+        "amenity": "motorcycle_parking",
+        "capacity": "10",
+        "covered": "yes"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1119416834,
+      "center": {
+        "lat": 21.1769756,
+        "lon": 79.0620513
+      },
+      "tags": {
+        "amenity": "motorcycle_parking",
+        "capacity": "200",
+        "covered": "no"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1119416842,
+      "center": {
+        "lat": 21.1781883,
+        "lon": 79.0612612
+      },
+      "tags": {
+        "amenity": "motorcycle_parking",
+        "capacity": "300",
+        "covered": "no"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1119416843,
+      "center": {
+        "lat": 21.1775605,
+        "lon": 79.0614934
+      },
+      "tags": {
+        "access": "private",
+        "amenity": "parking",
+        "parking": "surface"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1119416844,
+      "center": {
+        "lat": 21.1777036,
+        "lon": 79.0596353
+      },
+      "tags": {
+        "amenity": "motorcycle_parking",
+        "capacity": "100",
+        "covered": "no"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1119416858,
+      "center": {
+        "lat": 21.1754628,
+        "lon": 79.0601765
+      },
+      "tags": {
+        "amenity": "motorcycle_parking"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1119416859,
+      "center": {
+        "lat": 21.1753193,
+        "lon": 79.0604895
+      },
+      "tags": {
+        "amenity": "parking",
+        "operator": "RCOEM"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1119416874,
+      "center": {
+        "lat": 21.1778776,
+        "lon": 79.0614718
+      },
+      "tags": {
+        "amenity": "parking",
+        "parking": "street_side"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1150930048,
+      "center": {
+        "lat": 21.1237785,
+        "lon": 79.0510183
+      },
+      "tags": {
+        "access": "customers",
+        "amenity": "parking",
+        "fee": "no",
+        "parking": "surface"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1150930049,
+      "center": {
+        "lat": 21.1243946,
+        "lon": 79.0514821
+      },
+      "tags": {
+        "access": "customers",
+        "amenity": "parking",
+        "fee": "no",
+        "parking": "surface"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1150930052,
+      "center": {
+        "lat": 21.123101,
+        "lon": 79.0504507
+      },
+      "tags": {
+        "access": "customers",
+        "amenity": "parking",
+        "fee": "no",
+        "parking": "surface"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1168293417,
+      "center": {
+        "lat": 21.1862218,
+        "lon": 79.0793488
+      },
+      "tags": {
+        "access": "customers",
+        "amenity": "parking",
+        "capacity": "50",
+        "fee": "no",
+        "lit": "yes",
+        "orientation": "diagonal",
+        "parking": "surface",
+        "smoothness": "excellent",
+        "supervised": "yes",
+        "surface": "concrete"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1225840506,
+      "center": {
+        "lat": 21.150168,
+        "lon": 79.0806943
+      },
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1241307540,
+      "center": {
+        "lat": 21.126303,
+        "lon": 79.0881083
+      },
+      "tags": {
+        "amenity": "parking_space"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1242956545,
+      "center": {
+        "lat": 21.1422658,
+        "lon": 79.0978819
+      },
+      "tags": {
+        "amenity": "parking_space"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1251505028,
+      "center": {
+        "lat": 21.136731,
+        "lon": 79.0919139
+      },
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1258289367,
+      "center": {
+        "lat": 21.1390912,
+        "lon": 79.1018021
+      },
+      "tags": {
+        "amenity": "parking_space"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1258559995,
+      "center": {
+        "lat": 21.1295773,
+        "lon": 79.1001594
+      },
+      "tags": {
+        "amenity": "parking_space"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1258759023,
+      "center": {
+        "lat": 21.1410962,
+        "lon": 79.1076221
+      },
+      "tags": {
+        "amenity": "parking_space"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1258972331,
+      "center": {
+        "lat": 21.1421786,
+        "lon": 79.1128715
+      },
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1259069949,
+      "center": {
+        "lat": 21.1497132,
+        "lon": 79.1027998
+      },
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1259598638,
+      "center": {
+        "lat": 21.1462613,
+        "lon": 79.1096195
+      },
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1259656572,
+      "center": {
+        "lat": 21.1365806,
+        "lon": 79.0967011
+      },
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1265412240,
+      "center": {
+        "lat": 21.1365251,
+        "lon": 79.0951738
+      },
+      "tags": {
+        "access": "private",
+        "amenity": "parking"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1270373616,
+      "center": {
+        "lat": 21.1481279,
+        "lon": 79.0983298
+      },
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1274055023,
+      "center": {
+        "lat": 21.1340569,
+        "lon": 79.1006292
+      },
+      "tags": {
+        "amenity": "parking_space"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1274055025,
+      "center": {
+        "lat": 21.1342515,
+        "lon": 79.1008183
+      },
+      "tags": {
+        "amenity": "parking_space"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1274369299,
+      "center": {
+        "lat": 21.1365861,
+        "lon": 79.0902703
+      },
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1283616552,
+      "center": {
+        "lat": 21.1398555,
+        "lon": 79.0931945
+      },
+      "tags": {
+        "access": "yes",
+        "amenity": "parking",
+        "parking": "lane",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1311698052,
+      "center": {
+        "lat": 21.1529661,
+        "lon": 79.0877091
+      },
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 15552144,
+      "center": {
+        "lat": 21.1249493,
+        "lon": 79.0520432
+      },
+      "tags": {
+        "access": "customers",
+        "amenity": "parking",
+        "fee": "no",
+        "parking": "surface",
+        "type": "multipolygon"
+      }
+    }
+  ]
+}

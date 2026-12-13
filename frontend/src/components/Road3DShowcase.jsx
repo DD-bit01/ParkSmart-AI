@@ -424,13 +424,13 @@ export default function Road3DShowcase({ vehicleType, onSelectVehicle }) {
       poles.push(pGroup);
     }
 
-    // 3D Vehicles
+    // 3D Vehicles (start off-left on page load/reload so tyres visibly roll in!)
     const carObj = build3DCar();
-    carObj.group.position.set(-0.2, 0, -0.85);
+    carObj.group.position.set(-9.5, 0, -0.85);
     scene.add(carObj.group);
 
     const bikeObj = build3DBike();
-    bikeObj.group.position.set(1.15, 0, 1.35);
+    bikeObj.group.position.set(-11.2, 0, 1.35);
     scene.add(bikeObj.group);
 
     // Subtle pointer parallax
@@ -456,7 +456,7 @@ export default function Road3DShowcase({ vehicleType, onSelectVehicle }) {
     let animId = 0;
     let lastTime = performance.now();
     let elapsed = 0;
-    let currentSpeed = 4.6; // world units / sec
+    let currentSpeed = 10.5; // Initial reload launch speed so tyres spin noticeably right on reload
 
     const animate = (now) => {
       animId = requestAnimationFrame(animate);
@@ -464,8 +464,14 @@ export default function Road3DShowcase({ vehicleType, onSelectVehicle }) {
       lastTime = now;
 
       const targetSpeed = pausedRef.current ? 0.0 : 4.6;
-      currentSpeed += (targetSpeed - currentSpeed) * Math.min(1, dt * 4.5);
+      currentSpeed += (targetSpeed - currentSpeed) * Math.min(1, dt * 2.8);
       elapsed += dt;
+
+      // Ease vehicles from reload entrance into hero showcase X positions
+      const targetCarX = -0.2;
+      const targetBikeX = 1.15;
+      carObj.group.position.x += (targetCarX - carObj.group.position.x) * Math.min(1, dt * 2.4);
+      bikeObj.group.position.x += (targetBikeX - bikeObj.group.position.x) * Math.min(1, dt * 2.2);
 
       // Scroll asphalt road texture & roadside bollards backward while wheels roll forward
       roadTex.offset.x += (currentSpeed * dt) / 9.33;
@@ -485,16 +491,18 @@ export default function Road3DShowcase({ vehicleType, onSelectVehicle }) {
       bikeObj.group.position.z += (targetBikeZ - bikeObj.group.position.z) * Math.min(1, dt * 5);
 
       // Micro suspension bounce when rolling
-      const bounceScale = currentSpeed / 4.6;
+      const bounceScale = Math.min(1.3, currentSpeed / 4.6);
       carObj.group.position.y = Math.sin(elapsed * 11) * 0.012 * bounceScale;
       bikeObj.group.position.y = Math.sin(elapsed * 14 + 1.2) * 0.014 * bounceScale;
 
-      // Physical rolling tyre rotation: omega = v / r
+      // Physical rolling tyre rotation: omega = (v + entrance_delta) / r
+      const carRollSpeed = currentSpeed + Math.max(0, targetCarX - carObj.group.position.x) * 1.4;
+      const bikeRollSpeed = currentSpeed + Math.max(0, targetBikeX - bikeObj.group.position.x) * 1.4;
       for (const w of carObj.wheels) {
-        w.group.rotation.z -= (currentSpeed * dt) / w.radius;
+        w.group.rotation.z -= (carRollSpeed * dt) / w.radius;
       }
       for (const w of bikeObj.wheels) {
-        w.group.rotation.z -= (currentSpeed * dt) / w.radius;
+        w.group.rotation.z -= (bikeRollSpeed * dt) / w.radius;
       }
 
       // Smooth camera parallax

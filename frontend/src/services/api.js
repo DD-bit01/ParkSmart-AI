@@ -52,4 +52,17 @@ export const adminApi = {
   },
 };
 
+export const visionApi = {
+  analyzeFrame: (file, parkingId = null) => {
+    const form = new FormData();
+    form.append('image', file);
+    if (parkingId) form.append('parking_id', parkingId);
+    return api
+      .post('/vision/analyze', form, {
+        headers: { 'Content-Type': 'multipart/form-data' },
+      })
+      .then((r) => r.data);
+  },
+};
+
 export default api;

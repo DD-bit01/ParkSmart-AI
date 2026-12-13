@@ -27,11 +27,15 @@ from backend.app.db.models import (
 )
 
 
-def seed_database(db: Session, load_demo_data: bool = True) -> Dict[str, int]:
-    """Idempotently seed demo users and sample Nagpur DEMO parking records."""
+def seed_database(
+    db: Session,
+    load_demo_data: bool = True,
+    load_osm_data: bool = True,
+) -> Dict[str, int]:
+    """Idempotently seed demo users, real OSM Nagpur parking data, and DEMO test records."""
     settings = get_settings()
     now = datetime.now(timezone.utc)
-    counts = {"users_created": 0, "locations_created": 0}
+    counts = {"users_created": 0, "locations_created": 0, "osm_created": 0}
 
     # Seed Admin user
     admin_user = db.query(User).filter(User.email == settings.ADMIN_SEED_EMAIL).first()
@@ -146,6 +150,58 @@ def seed_database(db: Session, load_demo_data: bool = True) -> Dict[str, int]:
                         )
                     )
                 counts["locations_created"] += 1
+
+    if load_osm_data:
+        osm_file = Path("data/processed/nagpur_osm_parking_processed.json")
+        if osm_file.exists():
+            geojson = json.loads(osm_file.read_text(encoding="utf-8"))
+            for feat in geojson.get("features", []):
+                props = feat.get("properties") or {}
+                osm_id = props.get("osm_id")
+                if osm_id and db.query(ParkingLocation).filter(ParkingLocation.osm_id == osm_id).first():
+                    continue
+                lat = float(props["latitude"])
+                lon = float(props["longitude"])
+                cap = max(0, int(props.get("capacity", 0)))
+                legal = LegalStatus(props.get("legal_status", "UNVERIFIED"))
+
+                loc = ParkingLocation(
+                    name=props["name"][:200],
+                    address=props["address"],
+                    street_name=props.get("street_name"),
+                    area_name=props.get("area_name"),
+                    is_side_lane=bool(props.get("is_side_lane", False)),
+                    location=ParkingLocation.point_wkt(lat, lon),
+                    latitude=lat,
+                    longitude=lon,
+                    capacity=cap,
+                    vehicle_types=props.get("vehicle_types", ["CAR", "TWO_WHEELER"]),
+                    legal_status=legal,
+                    source=DataSource.OSM,
+                    verification_method=props.get(
+                        "verification_method",
+                        "OpenStreetMap import (pending field verification)",
+                    ),
+                    osm_id=osm_id,
+                    is_active=True,
+                    is_demo=False,
+                    last_verified_at=None,
+                )
+                db.add(loc)
+                db.flush()
+                db.add(
+                    ParkingStatus(
+                        parking_id=loc.id,
+                        occupied_spaces=0,
+                        available_spaces=0,
+                        confidence=0.0,
+                        source_summary=SourceSummary.ADMIN,
+                        updated_at=now,
+                        status_label=StatusLabel.UNKNOWN,
+                        is_simulated=False,
+                    )
+                )
+                counts["osm_created"] += 1
 
     db.commit()
     return counts
