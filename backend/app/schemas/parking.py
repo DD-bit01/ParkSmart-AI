@@ -217,6 +217,7 @@ class RecommendationRequest(BaseModel):
     vehicle_type: Optional[str] = Field(default=None)
     exclude_stale: bool = False
     include_unverified: bool = True
+    include_demo: bool = True
     limit: int = Field(default=10, ge=1, le=50)
 
     @field_validator("vehicle_type")

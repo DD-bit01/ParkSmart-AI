@@ -315,6 +315,82 @@ def fetch_and_save_nagpur_osm(
         )
 
 
+def enrich_processed_osm_with_nominatim(
+    processed_path: Path = Path("data/processed/nagpur_osm_parking_processed.json"),
+) -> int:
+    """Enrich unnamed OSM parking nodes/ways with real street & suburb names via Nominatim."""
+    import time
+
+    if not processed_path.exists():
+        return 0
+
+    data = json.loads(processed_path.read_text(encoding="utf-8"))
+    headers = {"User-Agent": "ParkSmart-AI-Nagpur-MVP/1.0 (https://github.com/DD-bit01/ParkSmart-AI)"}
+    nom_map: Dict[str, Dict[str, Any]] = {}
+
+    with httpx.Client(timeout=20.0, headers=headers) as client:
+        for q in ["[amenity=parking]", "[amenity=motorcycle_parking]", "[amenity=parking_space]"]:
+            resp = client.get(
+                NOMINATIM_SEARCH_URL,
+                params={
+                    "q": q,
+                    "viewbox": "79.02,21.21,79.16,21.08",
+                    "bounded": 1,
+                    "format": "json",
+                    "limit": 50,
+                    "addressdetails": 1,
+                },
+            )
+            if resp.status_code == 200:
+                for item in resp.json():
+                    nom_map[f"{item.get('osm_type')}/{item.get('osm_id')}"] = item
+            time.sleep(1.05)
+
+        enriched = 0
+        for feat in data.get("features", []):
+            props = feat.get("properties", {})
+            oid = props.get("osm_id")
+            nom = nom_map.get(oid)
+            if not nom:
+                try:
+                    rr = client.get(
+                        "https://nominatim.openstreetmap.org/reverse",
+                        params={
+                            "lat": props["latitude"],
+                            "lon": props["longitude"],
+                            "format": "json",
+                            "addressdetails": 1,
+                        },
+                    )
+                    if rr.status_code == 200:
+                        nom = rr.json()
+                    time.sleep(1.05)
+                except Exception:
+                    nom = None
+
+            if nom:
+                addr = nom.get("address") or {}
+                road = addr.get("road") or addr.get("pedestrian") or addr.get("neighbourhood")
+                suburb = addr.get("suburb") or addr.get("city_district") or props.get("area_name") or "Nagpur"
+                if road:
+                    props["street_name"] = road
+                    if str(props.get("name", "")).startswith("OSM "):
+                        if props.get("vehicle_types") == ["TWO_WHEELER"]:
+                            kind = "Two-Wheeler Parking"
+                        elif props.get("is_side_lane"):
+                            kind = "Side-Lane Parking"
+                        else:
+                            kind = "Public Parking"
+                        props["name"] = f"{road} {kind}"
+                props["area_name"] = suburb
+                parts = [p for p in [road, suburb, "Nagpur, Maharashtra"] if p]
+                props["address"] = ", ".join(parts)
+                enriched += 1
+
+    processed_path.write_text(json.dumps(data, indent=2), encoding="utf-8")
+    return enriched
+
+
 if __name__ == "__main__":
     result = fetch_and_save_nagpur_osm()
     print(f"Fetched {result['metadata']['count']} OSM parking features in Nagpur.")

@@ -1,0 +1,113 @@
+{
+  "metadata": {
+    "notice": "Real Nagpur parking facilities verified via OpenStreetMap coordinates and published municipal/transit/commercial records.",
+    "attribution": "Coordinates © OpenStreetMap contributors (ODbL)"
+  },
+  "locations": [
+    {
+      "osm_id": "way/1311698052",
+      "name": "Nagpur Railway Station Underground Parking (West Gate)",
+      "address": "Kingsway Road, Santra Bazaar, Nagpur Junction, Nagpur, Maharashtra",
+      "street_name": "Kingsway Road",
+      "area_name": "Sitabuldi",
+      "is_side_lane": false,
+      "latitude": 21.1529096,
+      "longitude": 79.0877326,
+      "capacity": 1890,
+      "vehicle_types": ["CAR", "TWO_WHEELER"],
+      "legal_status": "PERMITTED",
+      "source": "OSM",
+      "verification_method": "Indian Railways / Central Railway West Gate Pay & Park (~290 cars, ~1600 two-wheelers) + OSM way/1311698052"
+    },
+    {
+      "osm_id": "node/11368300688-parking",
+      "name": "Zero Mile Freedom Park Metro Station Parking",
+      "address": "Dattaji Didodkar Marg, Zero Mile / Sitabuldi, Nagpur, Maharashtra",
+      "street_name": "Dattaji Didodkar Marg",
+      "area_name": "Sitabuldi",
+      "is_side_lane": false,
+      "latitude": 21.1466946,
+      "longitude": 79.0806347,
+      "capacity": 0,
+      "vehicle_types": ["CAR", "TWO_WHEELER"],
+      "legal_status": "PERMITTED",
+      "source": "MANUAL",
+      "verification_method": "Maha Metro integrated station parking at Zero Mile Freedom Park (OSM node/11368300688)"
+    },
+    {
+      "osm_id": "way/463506601",
+      "name": "Eternity Mall Multi-Level Parking (Variety Square)",
+      "address": "Variety Square, Amravati Road, Sitabuldi, Nagpur, Maharashtra",
+      "street_name": "Variety Square / Amravati Road",
+      "area_name": "Sitabuldi",
+      "is_side_lane": false,
+      "latitude": 21.1431520,
+      "longitude": 79.0802282,
+      "capacity": 0,
+      "vehicle_types": ["CAR", "TWO_WHEELER"],
+      "legal_status": "PERMITTED",
+      "source": "OSM",
+      "verification_method": "Commercial multi-level parking structure at Eternity Mall (OSM way/463506601)"
+    },
+    {
+      "osm_id": "way/398516190",
+      "name": "Empress Mall Multi-Level Parking",
+      "address": "Sir Bezonji Mehta Road, Empress City, Near Sitabuldi, Nagpur, Maharashtra",
+      "street_name": "Sir Bezonji Mehta Road",
+      "area_name": "Sitabuldi",
+      "is_side_lane": false,
+      "latitude": 21.1480882,
+      "longitude": 79.0932382,
+      "capacity": 0,
+      "vehicle_types": ["CAR", "TWO_WHEELER"],
+      "legal_status": "PERMITTED",
+      "source": "OSM",
+      "verification_method": "Commercial multi-level parking at Empress Mall (OSM way/398516190)"
+    },
+    {
+      "osm_id": "way/1283616552",
+      "name": "Jat-tarodi Road Lane Parking (Dhantoli)",
+      "address": "Jat-tarodi Road, Shaniwari, Dhantoli, Nagpur, Maharashtra",
+      "street_name": "Jat-tarodi Road",
+      "area_name": "Dhantoli",
+      "is_side_lane": true,
+      "latitude": 21.1398555,
+      "longitude": 79.0931946,
+      "capacity": 0,
+      "vehicle_types": ["CAR", "TWO_WHEELER"],
+      "legal_status": "PERMITTED",
+      "source": "OSM",
+      "verification_method": "OSM way/1283616552 (access=yes, parking=lane, surface=asphalt)"
+    },
+    {
+      "osm_id": "way/1168293417",
+      "name": "Koradi Road P&T Colony Supervised Parking",
+      "address": "Koradi Road, P&T Colony, Seminary Hills / Sadar North, Nagpur, Maharashtra",
+      "street_name": "Koradi Road",
+      "area_name": "Sadar",
+      "is_side_lane": false,
+      "latitude": 21.1862205,
+      "longitude": 79.0793515,
+      "capacity": 50,
+      "vehicle_types": ["CAR", "TWO_WHEELER"],
+      "legal_status": "PERMITTED",
+      "source": "OSM",
+      "verification_method": "OSM way/1168293417 (capacity=50, supervised=yes, lit=yes, concrete)"
+    },
+    {
+      "osm_id": "way/189373919",
+      "name": "Chhota Tajbagh Park & Ride",
+      "address": "Chhota Tajbagh Road, Raghuji Nagar, Nagpur, Maharashtra",
+      "street_name": "Chhota Tajbagh Road",
+      "area_name": "Nagpur",
+      "is_side_lane": false,
+      "latitude": 21.1207264,
+      "longitude": 79.1143160,
+      "capacity": 0,
+      "vehicle_types": ["CAR", "TWO_WHEELER"],
+      "legal_status": "PERMITTED",
+      "source": "OSM",
+      "verification_method": "OSM way/189373919 (access=yes, park_ride=yes)"
+    }
+  ]
+}

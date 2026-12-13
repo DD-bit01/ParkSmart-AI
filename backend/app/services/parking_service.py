@@ -181,6 +181,7 @@ def find_nearby_parking(
     radius_m: float = 2000.0,
     vehicle_type: Optional[str] = None,
     include_prohibited: bool = True,
+    include_demo: bool = True,
     sort_by: str = "distance",
 ) -> List[Tuple[ParkingLocation, float]]:
     """Query nearby parking using PostGIS ST_DWithin on PostgreSQL or Haversine fallback on SQLite."""
@@ -231,6 +232,8 @@ def find_nearby_parking(
     req_veh = vehicle_type.upper() if vehicle_type else None
     filtered: List[Tuple[ParkingLocation, float]] = []
     for loc, dist in results:
+        if not include_demo and loc.is_demo:
+            continue
         if not include_prohibited and _enum_val(loc.legal_status) == "PROHIBITED":
             continue
         if req_veh and req_veh not in [v.upper() for v in (loc.vehicle_types or [])]:

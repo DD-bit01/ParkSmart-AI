@@ -152,6 +152,52 @@ def seed_database(
                 counts["locations_created"] += 1
 
     if load_osm_data:
+        real_verified_file = Path("data/nagpur_verified_real.json")
+        if real_verified_file.exists():
+            real_payload = json.loads(real_verified_file.read_text(encoding="utf-8"))
+            for item in real_payload.get("locations", []):
+                osm_id = item.get("osm_id")
+                if osm_id and db.query(ParkingLocation).filter(ParkingLocation.osm_id == osm_id).first():
+                    continue
+                lat = float(item["latitude"])
+                lon = float(item["longitude"])
+                cap = max(0, int(item.get("capacity", 0)))
+                legal = LegalStatus(item.get("legal_status", "PERMITTED"))
+                loc = ParkingLocation(
+                    name=item["name"][:200],
+                    address=item["address"],
+                    street_name=item.get("street_name"),
+                    area_name=item.get("area_name"),
+                    is_side_lane=bool(item.get("is_side_lane", False)),
+                    location=ParkingLocation.point_wkt(lat, lon),
+                    latitude=lat,
+                    longitude=lon,
+                    capacity=cap,
+                    vehicle_types=item.get("vehicle_types", ["CAR", "TWO_WHEELER"]),
+                    legal_status=legal,
+                    source=DataSource(item.get("source", "OSM")),
+                    verification_method=item.get("verification_method"),
+                    osm_id=osm_id,
+                    is_active=True,
+                    is_demo=False,
+                    last_verified_at=now if legal == LegalStatus.PERMITTED else None,
+                )
+                db.add(loc)
+                db.flush()
+                db.add(
+                    ParkingStatus(
+                        parking_id=loc.id,
+                        occupied_spaces=0,
+                        available_spaces=0,
+                        confidence=0.0,
+                        source_summary=SourceSummary.ADMIN,
+                        updated_at=now,
+                        status_label=StatusLabel.UNKNOWN,
+                        is_simulated=False,
+                    )
+                )
+                counts["osm_created"] += 1
+
         osm_file = Path("data/processed/nagpur_osm_parking_processed.json")
         if osm_file.exists():
             geojson = json.loads(osm_file.read_text(encoding="utf-8"))

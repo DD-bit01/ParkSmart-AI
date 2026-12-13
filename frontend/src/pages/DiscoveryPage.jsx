@@ -30,6 +30,7 @@ export default function DiscoveryPage() {
   const [radiusM, setRadiusM] = useState(2500);
   const [vehicleType, setVehicleType] = useState('ALL');
   const [sortBy, setSortBy] = useState('recommended');
+  const [includeDemo, setIncludeDemo] = useState(false);
 
   const [nearbyList, setNearbyList] = useState([]);
   const [recommendations, setRecommendations] = useState([]);
@@ -55,6 +56,7 @@ export default function DiscoveryPage() {
           vehicle_type: vehParam,
           sort_by: sortBy === 'recommended' ? 'distance' : sortBy,
           include_prohibited: true,
+          include_demo: includeDemo,
         }),
         parkingApi.recommend({
           origin_lat: origin.lat,
@@ -63,6 +65,7 @@ export default function DiscoveryPage() {
           vehicle_type: vehParam,
           exclude_stale: false,
           include_unverified: true,
+          include_demo: includeDemo,
           limit: 10,
         }),
       ]);
@@ -76,7 +79,7 @@ export default function DiscoveryPage() {
     } finally {
       setLoading(false);
     }
-  }, [origin.lat, origin.lon, radiusM, vehicleType, sortBy]);
+  }, [origin.lat, origin.lon, radiusM, vehicleType, sortBy, includeDemo]);
 
   useEffect(() => {
     fetchDiscoveryData();
@@ -255,6 +258,18 @@ export default function DiscoveryPage() {
               <option value="available">Sort: Most Available</option>
               <option value="confidence">Sort: Highest Confidence</option>
             </select>
+
+            <button
+              type="button"
+              onClick={() => setIncludeDemo((v) => !v)}
+              className={`rounded-xl border px-3 py-2 text-xs font-semibold transition ${
+                includeDemo
+                  ? 'border-amber-300 bg-amber-50 text-amber-800'
+                  : 'border-emerald-300 bg-emerald-50 text-emerald-800'
+              }`}
+            >
+              {includeDemo ? 'Mode: Real + Demo' : 'Mode: Real Nagpur Spots'}
+            </button>
           </div>
         </div>
 

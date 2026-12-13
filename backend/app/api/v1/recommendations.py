@@ -39,12 +39,14 @@ def get_parking_recommendations(
     t0 = time.perf_counter()
     settings = get_settings()
 
-    locs = (
+    query = (
         db.query(ParkingLocation)
         .options(joinedload(ParkingLocation.status))
         .filter(ParkingLocation.is_active == True)  # noqa: E712
-        .all()
     )
+    if not payload.include_demo:
+        query = query.filter(ParkingLocation.is_demo == False)  # noqa: E712
+    locs = query.all()
     loc_by_id = {str(loc.id): loc for loc in locs}
 
     candidates = []

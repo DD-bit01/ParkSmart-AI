@@ -77,6 +77,7 @@ def get_nearby_parking(
     vehicle_type: Optional[str] = Query(None),
     sort_by: str = Query("distance", pattern="^(distance|available|confidence)$"),
     include_prohibited: bool = Query(False),
+    include_demo: bool = Query(True),
     db: Session = Depends(get_db),
     current_user: Optional[User] = Depends(get_optional_user),
 ):
@@ -89,6 +90,7 @@ def get_nearby_parking(
         radius_m=radius_m,
         vehicle_type=vehicle_type,
         include_prohibited=include_prohibited,
+        include_demo=include_demo,
         sort_by=sort_by,
     )
     elapsed_ms = (time.perf_counter() - t0) * 1000.0

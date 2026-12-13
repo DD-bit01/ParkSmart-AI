@@ -152,10 +152,10 @@ export default function ParkingCard({
       </div>
 
       {/* Physical Bay Occupancy Strip */}
-      {!isProhibited && cap > 0 && (
+      {!isProhibited && cap > 0 ? (
         <div className="mt-3 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2">
           <div className="flex items-center justify-between text-xs">
-            <span className="font-medium text-slate-600">Side-lane bay slots</span>
+            <span className="font-medium text-slate-600">Side-lane / lot bays</span>
             <span
               className="font-bold text-slate-900"
               style={{ fontFamily: "'JetBrains Mono', monospace" }}
@@ -174,6 +174,12 @@ export default function ParkingCard({
             ))}
           </div>
         </div>
+      ) : (
+        !isProhibited && (
+          <div className="mt-3 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-600">
+            Real {parking.source} location • Capacity unmapped in OpenStreetMap
+          </div>
+        )
       )}
 
       {recommendationMeta?.warnings?.length > 0 && (
@@ -199,13 +205,15 @@ export default function ParkingCard({
                 <Navigation className="h-3.5 w-3.5" />
                 Navigate
               </button>
-              <button
-                onClick={() => onReport && onReport(parking)}
-                className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
-              >
-                <MessageSquarePlus className="h-3.5 w-3.5" />
-                Report availability
-              </button>
+              {cap > 0 && (
+                <button
+                  onClick={() => onReport && onReport(parking)}
+                  className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                >
+                  <MessageSquarePlus className="h-3.5 w-3.5" />
+                  Report availability
+                </button>
+              )}
             </>
           )}
           <Link
