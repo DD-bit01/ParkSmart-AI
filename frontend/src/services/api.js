@@ -29,6 +29,7 @@ export const parkingApi = {
   recommend: (payload) => api.post('/recommendations', payload).then((r) => r.data),
   route: (params) => api.get('/navigation/route', { params }).then((r) => r.data),
   submitReport: (payload) => api.post('/reports', payload).then((r) => r.data),
+  submitParkingSpot: (payload) => api.post('/parking/submit', payload).then((r) => r.data),
 };
 
 export const adminApi = {
@@ -53,10 +54,11 @@ export const adminApi = {
 };
 
 export const visionApi = {
-  analyzeFrame: (file, parkingId = null) => {
+  analyzeFrame: (file, parkingId = null, zonesJson = null) => {
     const form = new FormData();
     form.append('image', file);
     if (parkingId) form.append('parking_id', parkingId);
+    if (zonesJson) form.append('zones_json', JSON.stringify(zonesJson));
     return api
       .post('/vision/analyze', form, {
         headers: { 'Content-Type': 'multipart/form-data' },

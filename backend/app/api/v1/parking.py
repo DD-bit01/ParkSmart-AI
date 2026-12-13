@@ -7,7 +7,7 @@ from uuid import UUID
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy.orm import Session, joinedload
 
-from backend.app.api.deps import get_optional_user, require_admin
+from backend.app.api.deps import get_current_user, get_optional_user, require_admin
 from backend.app.db.models import (
     LegalStatus,
     ParkingEvent,
@@ -23,6 +23,7 @@ from backend.app.schemas.parking import (
     ParkingLocationOut,
     ParkingLocationUpdate,
     ParkingStatusOut,
+    PublicParkingSubmit,
     ReportOut,
 )
 from backend.app.services.parking_service import (
@@ -163,6 +164,36 @@ def create_parking(
 ):
     """Register a new parking location (ADMIN role required)."""
     loc = create_parking_location(db=db, payload=payload, creator=admin_user)
+    return to_parking_out(loc)
+
+
+@router.post("/submit", response_model=ParkingLocationOut, status_code=status.HTTP_201_CREATED)
+def submit_parking_space(
+    payload: PublicParkingSubmit,
+    db: Session = Depends(get_db),
+    user: User = Depends(get_current_user),
+):
+    """Allow signed-in drivers or property owners to register a parking spot (starts as UNVERIFIED)."""
+    admin_payload = ParkingLocationCreate(
+        name=payload.name,
+        address=payload.address,
+        street_name=payload.street_name or payload.address,
+        area_name=payload.area_name,
+        is_side_lane=payload.is_side_lane,
+        latitude=payload.latitude,
+        longitude=payload.longitude,
+        capacity=payload.capacity,
+        initial_available_spaces=payload.initial_available_spaces,
+        vehicle_types=payload.vehicle_types,
+        legal_status="UNVERIFIED",
+        source="MANUAL",
+        verification_method=(
+            f"Community/Owner submission by {user.name}"
+            + (f" ({payload.notes})" if payload.notes else " (pending admin verification)")
+        ),
+        is_demo=False,
+    )
+    loc = create_parking_location(db=db, payload=admin_payload, creator=user)
     return to_parking_out(loc)
 
 

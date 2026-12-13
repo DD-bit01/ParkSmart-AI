@@ -142,9 +142,15 @@ def match_detections_to_slots(
 class YOLOParkingDetector:
     """Lazy-loading Ultralytics YOLO detector for parking-space occupancy estimation."""
 
-    def __init__(self, model_name: str = "yolov8n.pt", conf_threshold: float = 0.25):
+    def __init__(
+        self,
+        model_name: str = "yolov8s.pt",
+        conf_threshold: float = 0.18,
+        imgsz: int = 960,
+    ):
         self.model_name = model_name
         self.conf_threshold = conf_threshold
+        self.imgsz = imgsz
         self._model = None
 
     def _load_model(self):
@@ -157,7 +163,13 @@ class YOLOParkingDetector:
     def detect_vehicles(self, image_bgr: np.ndarray) -> List[VehicleDetection]:
         """Run YOLO inference and keep only vehicle classes."""
         model = self._load_model()
-        results = model.predict(image_bgr, conf=self.conf_threshold, verbose=False)
+        results = model.predict(
+            image_bgr,
+            conf=self.conf_threshold,
+            imgsz=self.imgsz,
+            iou=0.45,
+            verbose=False,
+        )
         detections: List[VehicleDetection] = []
         for res in results:
             if res.boxes is None:

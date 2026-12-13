@@ -80,6 +80,40 @@ class ParkingLocationCreate(ParkingLocationBase):
         return self
 
 
+class PublicParkingSubmit(BaseModel):
+    """Schema for drivers/owners submitting a candidate parking space (always UNVERIFIED)."""
+
+    name: str = Field(..., min_length=2, max_length=200)
+    address: str = Field(..., min_length=3, max_length=500)
+    street_name: Optional[str] = Field(None, max_length=200)
+    area_name: Optional[str] = Field("Sitabuldi", max_length=120)
+    is_side_lane: bool = True
+    latitude: float = Field(..., ge=-90.0, le=90.0)
+    longitude: float = Field(..., ge=-180.0, le=180.0)
+    capacity: int = Field(..., ge=1, le=500)
+    initial_available_spaces: Optional[int] = Field(None, ge=0)
+    vehicle_types: List[str] = Field(default_factory=lambda: ["CAR", "TWO_WHEELER"])
+    notes: Optional[str] = Field(None, max_length=200)
+
+    @field_validator("vehicle_types")
+    @classmethod
+    def validate_vehicle_types(cls, v: List[str]) -> List[str]:
+        normalized = [item.upper() for item in v]
+        for item in normalized:
+            if item not in VALID_VEHICLE_TYPES:
+                raise ValueError(f"Unsupported vehicle type: {item}")
+        return normalized or ["CAR", "TWO_WHEELER"]
+
+    @model_validator(mode="after")
+    def validate_avail(self) -> "PublicParkingSubmit":
+        if (
+            self.initial_available_spaces is not None
+            and self.initial_available_spaces > self.capacity
+        ):
+            raise ValueError("initial_available_spaces cannot exceed capacity")
+        return self
+
+
 class ParkingLocationUpdate(BaseModel):
     name: Optional[str] = Field(None, min_length=2, max_length=200)
     address: Optional[str] = Field(None, min_length=3, max_length=500)

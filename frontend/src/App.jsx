@@ -7,6 +7,7 @@ import ParkingDetailsPage from './pages/ParkingDetailsPage';
 import AdminDashboardPage from './pages/AdminDashboardPage';
 import LoginPage from './pages/LoginPage';
 import VisionPage from './pages/VisionPage';
+import RegisterParkingPage from './pages/RegisterParkingPage';
 
 export default function App() {
   return (
@@ -18,6 +19,7 @@ export default function App() {
             <Routes>
               <Route path="/" element={<DiscoveryPage />} />
               <Route path="/vision" element={<VisionPage />} />
+              <Route path="/register-parking" element={<RegisterParkingPage />} />
               <Route path="/parking/:parkingId" element={<ParkingDetailsPage />} />
               <Route path="/admin" element={<AdminDashboardPage />} />
               <Route path="/login" element={<LoginPage />} />

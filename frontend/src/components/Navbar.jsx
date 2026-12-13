@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { MapPin, ShieldCheck, LogIn, LogOut, Camera } from 'lucide-react';
+import { MapPin, ShieldCheck, LogIn, LogOut, Camera, MapPinPlus } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
 export default function Navbar() {
@@ -64,6 +64,16 @@ export default function Navbar() {
             <Camera className="h-4 w-4 text-amber-400" />
             <span className="hidden sm:inline">AI Camera</span>
             <span className="sm:hidden">YOLO</span>
+          </Link>
+
+          <Link
+            to="/register-parking"
+            className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs sm:text-sm transition ${isActive(
+              '/register-parking'
+            )}`}
+          >
+            <MapPinPlus className="h-4 w-4 text-sky-400" />
+            <span className="hidden md:inline">List a Spot</span>
           </Link>
 
           <Link

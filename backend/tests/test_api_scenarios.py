@@ -178,3 +178,41 @@ def test_vision_analyze_endpoint_returns_annotated_slots(client):
     assert data["occupied_slots"] == 1
     assert data["available_slots"] == 3
     assert data["annotated_image_data_url"].startswith("data:image/jpeg;base64,")
+
+
+def test_driver_can_submit_parking_space_as_unverified(client, driver_headers):
+    # Unauthenticated submission must fail
+    unauth = client.post(
+        "/api/v1/parking/submit",
+        json={
+            "name": "Unauth Spot",
+            "address": "Sitabuldi, Nagpur",
+            "latitude": 21.144,
+            "longitude": 79.083,
+            "capacity": 5,
+        },
+    )
+    assert unauth.status_code == 401
+
+    # Signed-in driver/owner can register a parking space, forced to UNVERIFIED
+    ok = client.post(
+        "/api/v1/parking/submit",
+        headers=driver_headers,
+        json={
+            "name": "Owner Driveway Bay",
+            "address": "Abhyankar Nagar Lane, Nagpur",
+            "area_name": "Dharampeth",
+            "latitude": 21.138,
+            "longitude": 79.062,
+            "capacity": 6,
+            "initial_available_spaces": 4,
+            "vehicle_types": ["CAR", "TWO_WHEELER"],
+            "notes": "Private shop compound parking",
+        },
+    )
+    assert ok.status_code == 201
+    created = ok.json()
+    assert created["legal_status"] == "UNVERIFIED"
+    assert created["source"] == "MANUAL"
+    assert created["is_demo"] is False
+    assert created["status"]["available_spaces"] == 4
